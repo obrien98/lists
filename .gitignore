@@ -1,0 +1,32 @@
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Python-generated files
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.local
+
+# Local Django database
+db.sqlite3
+db.sqlite3-journal
+
+# Django-generated files
+staticfiles/
+media/
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/

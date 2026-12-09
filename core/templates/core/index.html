@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+    {% block extra_head %}
+    <link rel="stylesheet" href="{% static 'core/styles/index.css' %}">
+
+    {% endblock %}
+
+    {% block content %}
+    <div class="container">
+        <h1 class="text-center text-2xl font-semibold my-4">ToDo</h1>
+        <div class="task-list">
+            {% for task in tasks %}
+                <div class="flex items-center justify-between gap-3 p-4 task mb-3">
+                    <h2>{{ task.title }}</h2>
+                    <div class="task-controls flex items-center gap-2 shrink-0">
+                        <form method="POST" action="{% url 'mark_completed' task.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-complete">
+                                Complete
+                            </button>
+                        </form>
+
+                        <form method="POST" action="{% url 'delete_task' task.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <form method="POST" class="task-form">
+            {% csrf_token %}
+            {{ form.title }}
+            <button type="submit">+ Add</button>
+        </form>
+    </div>
+    {% endblock %}
+
+    {% block extra_js %}
+
+    {% endblock %}
