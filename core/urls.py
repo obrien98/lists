@@ -15,4 +15,6 @@ urlpatterns = [
     path("delete/<int:task_id>/",
          core_views.delete_task,
          name="delete_task"),
+
+    path("lists/create/", core_views.create_list, name="create_list"),
 ]

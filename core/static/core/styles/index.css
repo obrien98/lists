@@ -7,7 +7,40 @@
     flex-direction: column;
 }
 
+/* Shared toolbar button styling */
+.toolbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    background: #18181b;
+    color: #a1a1aa;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
 
+.toolbar button:hover {
+    background: #27272a;
+    color: #f4f4f5;
+}
+
+.toolbar button:active {
+    transform: scale(0.95);
+}
+
+/* Individual toolbar buttons */
+.btn-refresh {
+    width: 40px;
+    font-size: 24px;
+}
+
+.btn-new-list {
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
 
 .task-list{
     flex: 1;

@@ -1,9 +1,9 @@
-# Virtual environments
+# Python virtual environments
 env/
 venv/
 .venv/
 
-# Python-generated files
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
@@ -11,22 +11,26 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.local
+.lists-secret-key
 
-# Local Django database
+# SQLite databases and backups
 db.sqlite3
-db.sqlite3-journal
+db.sqlite3-*
+db.sqlite3.*
 
-# Django-generated files
-staticfiles/
-media/
+# Node.js
+node_modules/
 
-# macOS files
+# Django collected static files
+/staticfiles/
+
+# macOS
 .DS_Store
 
 # Logs
 *.log
 
-# Testing and coverage
+# Testing
 .pytest_cache/
 .coverage
 htmlcov/

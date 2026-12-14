@@ -1,0 +1,26 @@
+{
+  "name": "lists",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+      "dev": "tailwindcss -i ./tailwind-input.css -o ./core/static/core/styles/tailwind.css --watch",
+      "build": "tailwindcss -i ./tailwind-input.css -o ./core/static/core/styles/tailwind.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/obrien98/lists.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/obrien98/lists/issues"
+  },
+  "homepage": "https://github.com/obrien98/lists#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
