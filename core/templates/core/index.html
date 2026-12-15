@@ -54,7 +54,7 @@
         <!-- Display Tasks -->
         <div class="task-list">
             {% for task in tasks %}
-                <div class="flex items-center justify-between gap-3 p-4 task mb-3">
+                <div class="flex items-center justify-between gap-3 p-3 task">
                     <h2>{{ task.task }}</h2>
                     <div class="task-controls flex items-center gap-2 shrink-0">
                         <form method="POST" action="{% url 'mark_completed' task.id %}">
