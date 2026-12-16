@@ -52,15 +52,23 @@ def mark_completed(request, task_id):
     task.isComplete = True
     task.save()
 
-    return redirect("index")
+    return redirect(
+        reverse("index", query={"list":task.list_id})
+    )
+
 
 
 @require_POST
 def delete_task(request, task_id):
     task = get_object_or_404(Task, pk=task_id)
+
+    list_id = task.list_id
     task.delete()
 
-    return redirect("index")
+    return redirect(
+        reverse("index", query={"list":list_id})
+    )
+
 
 
 @require_POST
