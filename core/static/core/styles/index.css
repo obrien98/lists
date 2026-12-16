@@ -124,3 +124,44 @@
 .task-form button:hover {
     background: #a5b4fc;
 }
+
+
+
+/* animation: cross off task */
+.task-name {
+    position: relative;
+    width: fit-content;
+    transition: color 0.3s ease;
+}
+
+.task-name::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -3%;
+    width: 106%;
+    height: 2px;
+    background: #a1a1aa;
+    border-radius: 50%;
+    transform: rotate(-3deg) scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease-out;
+}
+
+.task.completed .task-name::after {
+    transform: rotate(-3deg) scaleX(1);
+}
+
+.task.completed .task-name {
+    color: #71717a;
+}
+
+.task {
+    transition: opacity 0.25s ease,
+                transform 0.25s ease;
+}
+
+.task.removing {
+    opacity: 0;
+    transform: translateX(10px);
+}

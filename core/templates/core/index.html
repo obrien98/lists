@@ -55,9 +55,9 @@
         <div class="task-list">
             {% for task in tasks %}
                 <div class="flex items-center justify-between gap-3 p-2 task">
-                    <h2>{{ task.task }}</h2>
+                    <h2 class='task-name'>{{ task.task }}</h2>
                     <div class="task-controls flex items-center gap-2 shrink-0">
-                        <form method="POST" action="{% url 'mark_completed' task.id %}">
+                        <form class="complete-form" method="POST" action="{% url 'mark_completed' task.id %}">
                             {% csrf_token %}
                             <button type="submit" class="btn-complete">
                                 Complete
@@ -142,6 +142,30 @@
                 .getElementById("list-dropdown")
                 .classList.toggle("hidden");
         }
+
+        //  animation: cross off task
+        //     delay form submission
+        //     Currently, clicking complete immediately submits the form to djagno. The page reloads before any
+        //     animation could finish
+        document.querySelectorAll(".complete-form").forEach(form => {
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+
+                const task = form.closest(".task");
+
+                form.querySelector("button").disabled = true;
+
+                task.classList.add("completed");
+
+                setTimeout(() => {
+                    task.classList.add("removing");
+                }, 600);
+
+                setTimeout(() => {
+                    form.submit();
+                }, 850);
+            });
+        });
 
     </script>
     {% endblock %}
