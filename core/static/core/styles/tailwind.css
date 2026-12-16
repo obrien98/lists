@@ -335,6 +335,9 @@
   .bg-zinc-950 {
     background-color: var(--color-zinc-950);
   }
+  .p-1 {
+    padding: var(--spacing);
+  }
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
