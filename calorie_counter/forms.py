@@ -1,0 +1,64 @@
+# Library imports
+from django import forms
+
+# Local project imports
+from .models import Food, LogEntry
+
+
+class FoodForm(forms.ModelForm):
+    class Meta:
+        model = Food
+        fields = "__all__"
+
+        labels = {
+            "numUnits": "Serving Size",
+            "unit": "",
+            "calories": "Calories",
+        }
+
+        widgets = {
+            "name": forms.TextInput({
+                "placeholder": "Peanut Butter",
+            }),
+            "calories": forms.TextInput({
+                "placeholder": "190",
+                "class": "small-width-input",
+            }),
+            "numUnits": forms.TextInput({
+                "placeholder": "32",
+                "class": "small-width-input",
+            }),
+        }
+
+
+# Custom dropdown widget
+class FoodSelect(forms.Select):
+
+    def create_option(self, *args, **kwargs):
+        option = super().create_option(*args, **kwargs)
+
+        value = option["value"]
+
+        if hasattr(value, "instance"):
+            food = value.instance
+
+            option["attrs"]["data-unit"] = food.unit
+            option["attrs"]["data-amount"] = food.numUnits
+            option["attrs"]["data-calories"] = food.calories
+
+        return option
+
+
+class LogEntryForm(forms.ModelForm):
+    class Meta:
+        model = LogEntry
+        fields = "__all__"
+
+        widgets = {
+            "food": FoodSelect(),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["food"].empty_label = "Select a Food"

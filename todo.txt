@@ -1,0 +1,2 @@
+implement quick entry form
+display daily food log

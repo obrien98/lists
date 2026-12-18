@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'core.apps.CoreConfig',
+    'calorie_counter.apps.CalorieCounterConfig'
 ]
 
 MIDDLEWARE = [
@@ -108,6 +109,9 @@ USE_TZ = True
 # Static files
 
 STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 

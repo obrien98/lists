@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+@source "./templates";
+@source "./core/templates";
+@source "./calorie_counter/templates";
