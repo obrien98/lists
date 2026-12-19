@@ -12,20 +12,15 @@
     --color-blue-200: oklch(88.2% 0.059 254.128);
     --color-indigo-300: oklch(78.5% 0.115 274.713);
     --color-indigo-400: oklch(67.3% 0.182 276.935);
-    --color-indigo-600: oklch(51.1% 0.262 276.966);
-    --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-zinc-100: oklch(96.7% 0.001 286.375);
-    --color-zinc-300: oklch(87.1% 0.006 286.286);
     --color-zinc-400: oklch(70.5% 0.015 286.067);
     --color-zinc-700: oklch(37% 0.013 285.805);
     --color-zinc-800: oklch(27.4% 0.006 286.033);
     --color-zinc-900: oklch(21% 0.006 285.885);
     --color-zinc-950: oklch(14.1% 0.005 285.823);
     --color-black: #000;
-    --color-white: #fff;
     --spacing: 0.25rem;
     --container-sm: 24rem;
-    --container-lg: 32rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-lg: 1.125rem;
@@ -221,26 +216,8 @@
   .right-3 {
     right: calc(var(--spacing) * 3);
   }
-  .right-8 {
-    right: calc(var(--spacing) * 8);
-  }
   .z-10 {
     z-index: 10;
-  }
-  .order-first {
-    order: -9999;
-  }
-  .col-span-2 {
-    grid-column: span 2 / span 2;
-  }
-  .col-start-2 {
-    grid-column-start: 2;
-  }
-  .col-end-4 {
-    grid-column-end: 4;
-  }
-  .row-span-2 {
-    grid-row: span 2 / span 2;
   }
   .container {
     width: 100%;
@@ -269,9 +246,6 @@
   .my-4 {
     margin-block: calc(var(--spacing) * 4);
   }
-  .my-5 {
-    margin-block: calc(var(--spacing) * 5);
-  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
@@ -281,9 +255,6 @@
   .mt-10 {
     margin-top: calc(var(--spacing) * 10);
   }
-  .mt-20 {
-    margin-top: calc(var(--spacing) * 20);
-  }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
   }
@@ -292,12 +263,6 @@
   }
   .mb-5 {
     margin-bottom: calc(var(--spacing) * 5);
-  }
-  .mb-10 {
-    margin-bottom: calc(var(--spacing) * 10);
-  }
-  .mb-20 {
-    margin-bottom: calc(var(--spacing) * 20);
   }
   .block {
     display: block;
@@ -322,12 +287,6 @@
   }
   .w-full {
     width: 100%;
-  }
-  .max-w-\[400px\] {
-    max-width: 400px;
-  }
-  .max-w-\[500px\] {
-    max-width: 500px;
   }
   .max-w-\[1000px\] {
     max-width: 1000px;
@@ -361,12 +320,6 @@
   .cursor-pointer {
     cursor: pointer;
   }
-  .grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .grid-cols-\[2fr_minmax\(0\,3fr\)\] {
     grid-template-columns: 2fr minmax(0,3fr);
   }
@@ -390,9 +343,6 @@
   }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
-  }
-  .gap-4 {
-    gap: calc(var(--spacing) * 4);
   }
   :where(.divide-y > :not(:last-child)) {
     --tw-divide-y-reverse: 0;
@@ -595,23 +545,6 @@
   .aria-pressed\:text-\(--text\)[aria-pressed="true"] {
     color: var(--text);
   }
-  @media (width >= 40rem) {
-    .sm\:mb-0 {
-      margin-bottom: 0px;
-    }
-    .sm\:mb-4 {
-      margin-bottom: calc(var(--spacing) * 4);
-    }
-    .sm\:mb-\[500px\] {
-      margin-bottom: 500px;
-    }
-    .sm\:gap-3 {
-      gap: calc(var(--spacing) * 3);
-    }
-    .sm\:gap-4 {
-      gap: calc(var(--spacing) * 4);
-    }
-  }
   @media (width >= 48rem) {
     .md\:order-first {
       order: -9999;
@@ -619,33 +552,15 @@
     .md\:col-span-2 {
       grid-column: span 2 / span 2;
     }
-    .md\:col-start-1 {
-      grid-column-start: 1;
-    }
     .md\:col-start-2 {
       grid-column-start: 2;
-    }
-    .md\:col-end-2 {
-      grid-column-end: 2;
     }
     .md\:col-end-4 {
       grid-column-end: 4;
     }
-    .md\:mb-0 {
-      margin-bottom: 0px;
-    }
-    .md\:mb-4 {
-      margin-bottom: calc(var(--spacing) * 4);
-    }
-    .md\:mb-\[500px\] {
-      margin-bottom: 500px;
-    }
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-  .\[\&_button\]\:h-10 button {
-    height: calc(var(--spacing) * 10);
   }
   .\[\&_input\]\:h-10 input {
     height: calc(var(--spacing) * 10);
@@ -678,9 +593,6 @@
   .\[\&_input\]\:pr-12 input {
     padding-right: calc(var(--spacing) * 12);
   }
-  .\[\&_input\]\:pr-16 input {
-    padding-right: calc(var(--spacing) * 16);
-  }
   .\[\&_input\]\:text-center input {
     text-align: center;
   }
@@ -704,9 +616,6 @@
   }
   .\[\&_select\]\:shrink-0 select {
     flex-shrink: 0;
-  }
-  .\[\&_select\]\:appearance-none select {
-    appearance: none;
   }
   .\[\&_select\]\:rounded-full select {
     border-radius: calc(infinity * 1px);
