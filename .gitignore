@@ -34,3 +34,4 @@ node_modules/
 .pytest_cache/
 .coverage
 htmlcov/
+pythonAnywhereDeploymentFlow.txt
