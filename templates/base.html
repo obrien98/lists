@@ -14,9 +14,40 @@
     </style>
 </head>
 <body class="dark-mode">
-    <header>
-        <nav>
-            <!-- Shared navigation links -->
+    <header class="bg-(--surface) border-b border-(--border)">
+        <nav class="max-w-[1000px] mx-auto px-4 h-16
+                    flex items-center justify-between gap-3">
+
+            <!-- Brand -->
+            <a href="{% url 'index' %}"
+               class="text-xl font-bold tracking-tight whitespace-nowrap">
+                Home<span class="text-(--accent)">Base</span>
+            </a>
+
+            <!-- Navigation links -->
+            <div class="flex items-center gap-1 text-sm font-medium">
+
+                <a href="{% url 'index' %}"
+                   class="px-3 py-2 rounded-lg transition-colors
+                   {% if request.resolver_match.url_name == 'index' %}
+                       bg-indigo-500/15 text-(--accent)
+                   {% else %}
+                       text-(--text-muted) hover:bg-zinc-800
+                   {% endif %}">
+                    Lists
+                </a>
+
+                <a href="{% url 'food_log_home' %}"
+                   class="px-3 py-2 rounded-lg transition-colors whitespace-nowrap
+                   {% if request.resolver_match.url_name == 'food_log_home' %}
+                       bg-indigo-500/15 text-(--accent)
+                   {% else %}
+                       text-(--text-muted) hover:bg-zinc-800
+                   {% endif %}">
+                    Food Journal
+                </a>
+
+            </div>
         </nav>
     </header>
 
