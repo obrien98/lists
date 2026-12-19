@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect
 from django.utils import timezone
+from django.views.decorators.http import require_POST
+from django.http import HttpResponseBadRequest
 
 from .models import Food, LogEntry
-from .forms import FoodForm, LogEntryForm
+from .forms import FoodForm, LogEntryForm, QuickEntryForm
 
 # Create your views here.
 def index(request):
@@ -18,15 +20,12 @@ def index(request):
     )
 
 
-    # forms
-    food_form = FoodForm()
-    log_entry_form = LogEntryForm()
-
     context = {
         'daily_log_entry_objs' : daily_log,
         'total_calories' : total_calories,
-        'food_form' : food_form,
-        'log_entry_form' : log_entry_form,
+        'food_form' : FoodForm(),
+        'log_entry_form' : LogEntryForm(),
+        "quick_entry_form": QuickEntryForm()
     }
     return render(request, 'calorie_counter/index.html', context)
 
@@ -43,3 +42,14 @@ def add_log_entry(request):
         if form.is_valid():
             form.save()
     return redirect('food_log_home')
+
+
+@require_POST
+def add_quick_entry(request):
+    form = QuickEntryForm(request.POST)
+
+    if form.is_valid():
+        form.save()
+        return redirect("food_log_home")
+
+    return HttpResponseBadRequest(form.errors.as_text())

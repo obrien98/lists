@@ -62,3 +62,17 @@ class LogEntryForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields["food"].empty_label = "Select a Food"
+
+class QuickEntryForm(forms.ModelForm):
+    class Meta:
+        model = LogEntry
+        fields = ["description", "estimated_calories"]
+
+        widgets = {
+            "description": forms.TextInput(
+                attrs={"placeholder": "Description"}
+            ),
+            "estimated_calories": forms.NumberInput(
+                attrs={"placeholder": "Calories", "min": 0}
+            ),
+        }

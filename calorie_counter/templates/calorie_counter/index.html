@@ -13,15 +13,13 @@
        ">
        <div name='daily-entry-form-and-daily-log-container' class="md:col-span-2 md:col-start-2 md:col-end-4">
            <!-- Daily Entry Form -->
-           <form
-               action="{% url 'add_log_entry' %}"
-               method="POST"
-               class="p-5
-                       bg-(--surface) border border-(--border)
+           <!-- Daily Entry Section -->
+           <div class="p-5 bg-(--surface) border border-(--border)
                        rounded-xl
 
                        [&_input]:w-full
                        [&_input]:min-w-0
+                       [&_input]:h-10
                        [&_input]:rounded-full
                        [&_input]:border
                        [&_input]:border-zinc-700
@@ -32,49 +30,120 @@
                        [&_input]:focus:border-(--accent)
                        [&_input]:transition-colors
 
+                       [&_select]:w-full
+                       [&_select]:h-10
                        [&_select]:rounded-full
                        [&_select]:border
                        [&_select]:border-zinc-700
                        [&_select]:bg-(--background)
                        [&_select]:p-2
-
-                       [&_input]:h-10
-                       [&_select]:h-10
-                       [&_button]:h-10
                        [&_select]:focus:outline-none
-                       [&_select]:focus:border-(--accent)
-                       "
-           >
-               {% csrf_token %}
-               <h2 class="text-center mb-4">Daily Entry</h2>
-               <div class="flex items-center gap-2">
-                   <!-- Food dropdown -->
-                   <div class="flex-[2] min-w-0 [&_select]:w-full">
-                       {{ log_entry_form.food }}
-                   </div>
-                   <!-- Amount input -->
-                   <div class="relative flex-1 min-w-0
-                               [&_input]:w-full
-                               [&_input]:pr-12">
-                       {{ log_entry_form.amount }}
-                       <span id="amount-unit"
-                           class="absolute right-3 top-1/2
-                                   -translate-y-1/2
-                                   text-sm text-(--text-muted)
-                                   pointer-events-none">
-                       </span>
-                   </div>
-                   <!-- Submit button -->
-                   <button type="submit"
-                           class="shrink-0 whitespace-nowrap
-                                   rounded-full bg-(--accent)
-                                   text-(--background) font-semibold
-                                   px-3 py-2 cursor-pointer
-                                   hover:bg-indigo-300 transition-colors">
-                       + Add
+                       [&_select]:focus:border-(--accent)">
+
+               <h2 class="text-center font-semibold mb-4">
+                   Daily Entry
+               </h2>
+
+               <!-- Entry Type Toggle -->
+               <div class="flex gap-1 p-1 mb-4
+                           bg-(--background) rounded-lg">
+
+                   <button type="button"
+                           id="saved-food-btn"
+                           aria-pressed="true"
+                           onclick="switchEntryMode('saved')"
+                           class="flex-1 rounded-md py-2 text-sm
+                                  cursor-pointer
+                                  text-(--text-muted)
+                                  aria-pressed:bg-zinc-800
+                                  aria-pressed:text-(--text)">
+                       Saved Food
                    </button>
+
+                   <button type="button"
+                           id="quick-entry-btn"
+                           aria-pressed="false"
+                           onclick="switchEntryMode('quick')"
+                           class="flex-1 rounded-md py-2 text-sm
+                                  cursor-pointer
+                                  text-(--text-muted)
+                                  aria-pressed:bg-zinc-800
+                                  aria-pressed:text-(--text)">
+                       Quick Entry
+                   </button>
+
                </div>
-           </form>
+
+               <!-- Saved Food Form -->
+               <form id="saved-food-form"
+                     method="POST"
+                     action="{% url 'add_log_entry' %}">
+
+                   {% csrf_token %}
+
+                   <div class="flex items-center gap-2">
+
+                       <div class="flex-[2] min-w-0">
+                           {{ log_entry_form.food }}
+                       </div>
+
+                       <div class="relative flex-1 min-w-0
+                                   [&_input]:pr-12">
+
+                           {{ log_entry_form.amount }}
+
+                           <span id="amount-unit"
+                                 class="absolute right-3 top-1/2
+                                        -translate-y-1/2 text-sm
+                                        text-(--text-muted)
+                                        pointer-events-none">
+                           </span>
+
+                       </div>
+
+                       <button type="submit"
+                               class="h-10 shrink-0 whitespace-nowrap
+                                      rounded-full bg-(--accent)
+                                      text-(--background) font-semibold
+                                      px-3 cursor-pointer
+                                      hover:bg-indigo-300 transition-colors">
+                           + Add
+                       </button>
+
+                   </div>
+               </form>
+
+               <!-- Quick Entry Form -->
+               <form id="quick-entry-form"
+                     method="POST"
+                     action="{% url 'add_quick_entry' %}"
+                     hidden>
+
+                   {% csrf_token %}
+
+                   <div class="flex items-center gap-2">
+
+                       <div class="flex-[2] min-w-0">
+                           {{ quick_entry_form.description }}
+                       </div>
+
+                       <div class="flex-1 min-w-0">
+                           {{ quick_entry_form.estimated_calories }}
+                       </div>
+
+                       <button type="submit"
+                               class="h-10 shrink-0 whitespace-nowrap
+                                      rounded-full bg-(--accent)
+                                      text-(--background) font-semibold
+                                      px-3 cursor-pointer
+                                      hover:bg-indigo-300 transition-colors">
+                           + Add
+                       </button>
+
+                   </div>
+               </form>
+
+           </div>
 
           <!-- Display Food Log -->
           <div class="food-log p-5 bg-(--surface) border border-(--border) rounded-xl">
@@ -94,11 +163,7 @@
                       {% for entry in daily_log_entry_objs %}
                           <tr class="hover:bg-zinc-800/50 transition-colors">
                               <td class="py-3 pr-2">
-                                  {% if entry.food %}
-                                      {{ entry.food.name }}
-                                  {% else %}
-                                      {{ entry.description }}
-                                  {% endif %}
+                                {{ entry.name }}
                               </td>
                               <td class="py-3 text-right text-(--text-muted)
                                          whitespace-nowrap">
@@ -230,7 +295,20 @@
 
             amountInput.value = selectedOption.dataset.amount || "";
             amountUnit.textContent = selectedOption.dataset.unit || "";
-
         });
+
+        // Toggle between saved food and quick entry
+        function switchEntryMode(mode) {
+            const isQuick = mode === "quick";
+
+            document.getElementById("saved-food-form").hidden = isQuick;
+            document.getElementById("quick-entry-form").hidden = !isQuick;
+
+            document.getElementById("saved-food-btn")
+                .setAttribute("aria-pressed", !isQuick);
+
+            document.getElementById("quick-entry-btn")
+                .setAttribute("aria-pressed", isQuick);
+        }
     </script>
     {% endblock %}

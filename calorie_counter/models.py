@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.validators import MinValueValidator
+from django.core.exceptions import ValidationError
 
 # Create your models here.
 
@@ -70,11 +71,59 @@ class LogEntry(models.Model):
 
     @property
     def get_total_calories(self):
-        if self.food_id is not None:
+        if self.food is not None:
             return self.amount * self.food.calories_per_unit
 
         return self.estimated_calories
 
+    @property
+    def name(self):
+        if self.food is not None:
+            return self.food.name
 
+        return self.description
+
+    def clean(self):
+        super().clean()
+
+        if self.food_id is not None:
+            # Regular food entry
+            if self.amount is None or self.amount <= 0:
+                raise ValidationError(
+                    "A food entry requires a positive amount."
+                )
+
+            if self.estimated_calories is not None:
+                raise ValidationError(
+                    "A food entry cannot have estimated calories."
+                )
+
+        else:
+            # Quick entry
+            if not self.description.strip():
+                raise ValidationError(
+                    "A quick entry requires a description."
+                )
+
+            if self.estimated_calories is None:
+                raise ValidationError(
+                    "A quick entry requires estimated calories."
+                )
+
+            if self.estimated_calories < 0:
+                raise ValidationError(
+                    "Estimated calories cannot be negative."
+                )
+
+            if self.amount is not None:
+                raise ValidationError(
+                    "A quick entry cannot have an amount."
+                )
     def __str__(self):
-        return f"{self.food.name} - {self.amount.normalize()}{self.food.unit}"
+        if self.food is not None and self.amount is not None:
+            return (
+                f"{self.food.name} - "
+                f"{self.amount.normalize():f} {self.food.unit}"
+            )
+
+        return self.description or "Quick Entry"
