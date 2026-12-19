@@ -1,171 +1,261 @@
 {% extends "base.html" %}
 {% load static %}
 
-    {% block extra_head %}
+{% block title %}Lists{% endblock %}
+
+{% block extra_body_classes %}h-dvh overflow-hidden{% endblock %}
+{% block extra_main_classes %}min-h-0{% endblock %}
+
+{% block extra_head %}
     <link rel="stylesheet" href="{% static 'core/styles/index.css' %}">
+{% endblock %}
 
-    {% endblock %}
+{% block content %}
 
-    {% block content %}
-    <div class="container">
-        <!-- toolbar for application-level controls -->
-        <div class="toolbar flex items-center gap-2">
+<div class="w-full max-w-[800px] flex-1 min-h-0
+            mx-auto py-4 px-1 flex flex-col">
 
-            <button class="btn-refresh"
-                    type="button"
-                    onclick="window.location.reload()"
-                    aria-label="Refresh">
-                ↻
-            </button>
+    <!-- List dropdown toggle -->
+    <div class="relative flex justify-center my-4 shrink-0">
 
-            <button class="btn-new-list"
-                    type="button"
-                    onclick="document.getElementById('new-list-modal').showModal()">
-                + New List
-            </button>
-
-        </div>
-        <!-- List dropdown toggle -->
-        <div class="relative flex justify-center my-4">
-            <button
-                type="button"
+        <button type="button"
                 onclick="toggleDropdown()"
-                class="flex items-center gap-2 text-2xl font-semibold cursor-pointer"
-            >
-                {{ selected_list.title }}
-                <span class="-translate-y-1">&#8964;</span>
+                class="flex items-center gap-2 text-2xl
+                       font-semibold cursor-pointer">
+
+            {{ selected_list.title }}
+            <span class="-translate-y-1">&#8964;</span>
+
+        </button>
+
+        <div id="list-dropdown"
+             class="hidden absolute top-full mt-2 z-10
+                    w-56 bg-zinc-900 border border-zinc-700
+                    rounded-lg shadow-xl p-2">
+
+            {% for item in lists %}
+                <a href="?list={{ item.id }}"
+                   class="block px-4 py-2 rounded-md
+                          hover:bg-zinc-800 transition-colors">
+                    {{ item.title }}
+                </a>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- Display Tasks -->
+    <div class="flex-1 min-h-0 overflow-y-auto">
+
+        {% for task in tasks %}
+
+            <div class="task flex items-center justify-between
+                        gap-3 p-2
+                        bg-(--surface) border border-(--border)
+                        rounded-lg hover:bg-zinc-800">
+
+                <h2 class="task-name text-base font-normal">
+                    {{ task.task }}
+                </h2>
+
+                <div class="task-controls flex items-center gap-2 shrink-0
+
+                            [&_button]:px-3
+                            [&_button]:py-1.5
+                            [&_button]:rounded-md
+                            [&_button]:text-xs
+                            [&_button]:font-medium
+                            [&_button]:cursor-pointer
+                            [&_button]:transition-colors">
+
+                    <!-- Complete Task -->
+                    <form class="complete-form"
+                          method="POST"
+                          action="{% url 'mark_completed' task.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="bg-[#163526] text-(--success)
+                                       hover:bg-[#22543d]">
+                            Complete
+                        </button>
+
+                    </form>
+
+                    <!-- Delete Task -->
+                    <form method="POST"
+                          action="{% url 'delete_task' task.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="bg-[#391c22] text-(--danger)
+                                       hover:bg-[#55252d]">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="flex shrink-0 gap-2 p-3
+                bg-(--surface) border border-(--border)
+                rounded-xl">
+
+        <!-- Add Task Form -->
+        <form method="POST"
+              class="flex flex-1 min-w-0 gap-2">
+
+            {% csrf_token %}
+
+            <!-- Task input -->
+            <div class="flex-1 min-w-0
+
+                        [&_input]:w-full
+                        [&_input]:min-w-0
+                        [&_input]:p-3
+                        [&_input]:bg-(--background)
+                        [&_input]:text-(--text)
+                        [&_input]:border
+                        [&_input]:border-(--input-border)
+                        [&_input]:rounded-md
+                        [&_input]:focus:outline-none
+                        [&_input]:focus:border-(--accent)">
+
+                {{ form.task }}
+
+            </div>
+
+            <!-- Add button -->
+            <button type="submit"
+                    class="shrink-0 whitespace-nowrap p-3
+                           bg-(--accent) text-(--background)
+                           rounded-md font-semibold cursor-pointer
+                           hover:bg-(--accent-hover)
+                           transition-colors">
+
+                + Add
+
             </button>
 
-            <div id="list-dropdown"
-                 class="hidden absolute top-full mt-2 z-10
-                        w-56 bg-zinc-900 border border-zinc-700
-                        rounded-lg shadow-xl p-2">
-
-                {% for item in lists %}
-                    <a href="?list={{ item.id }}"
-                       class="block px-4 py-2 rounded-md
-                              hover:bg-zinc-800 transition-colors">
-                        {{ item.title }}
-                    </a>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Display Tasks -->
-        <div class="task-list">
-            {% for task in tasks %}
-                <div class="flex items-center justify-between gap-3 p-2 task">
-                    <h2 class='task-name'>{{ task.task }}</h2>
-                    <div class="task-controls flex items-center gap-2 shrink-0">
-                        <form class="complete-form" method="POST" action="{% url 'mark_completed' task.id %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn-complete">
-                                Complete
-                            </button>
-                        </form>
-
-                        <form method="POST" action="{% url 'delete_task' task.id %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn-delete">
-                                Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-
-        <!-- Add Task form -->
-        <form method="POST" class="task-form">
-            {% csrf_token %}
-            {{ form.task }}
-            <button type="submit">+ Add</button>
-        </form>
-    </div> <!-- END OF CONTAINER -->
-
-    <!-- New List Modal -->
-    <dialog id="new-list-modal"
-            class="m-auto w-[90%] max-w-sm rounded-xl
-                   border border-zinc-700 bg-zinc-900
-                   text-zinc-100 p-6 backdrop:bg-black/60">
-
-        <h2 class="text-xl font-semibold mb-4">
-            Create new list
-        </h2>
-
-        <form method="POST" action="{% url 'create_list' %}">
-            {% csrf_token %}
-
-            <div class="mb-4">
-                <label for="{{ list_form.title.id_for_label }}"
-                       class="block text-sm text-zinc-400 mb-2">
-                    List name
-                </label>
-
-                {{ list_form.title }}
-            </div>
-
-            <div class="flex justify-end gap-2">
-
-                <button type="button"
-                        onclick="document.getElementById('new-list-modal').close()"
-                        class="px-4 py-2 rounded-lg bg-zinc-800
-                               hover:bg-zinc-700 cursor-pointer">
-                    Cancel
-                </button>
-
-                <button type="submit"
-                        class="px-4 py-2 rounded-lg bg-indigo-400
-                               hover:bg-indigo-300 text-black
-                               font-semibold cursor-pointer">
-                    Create List
-                </button>
-
-            </div>
         </form>
 
-    </dialog>
-    {% endblock %}
+        <!-- New List button -->
+        <button type="button"
+                aria-label="Create new list"
+                onclick="document.getElementById('new-list-modal').showModal()"
+                class="shrink-0 whitespace-nowrap px-3
+                       bg-(--surface) text-(--text-muted)
+                       border border-(--input-border)
+                       rounded-md text-sm font-medium
+                       cursor-pointer transition-colors
+                       hover:bg-(--border) hover:text-(--text)">
 
-    {% block extra_js %}
-    <script>
-        // automatically refresh when opening the app
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") {
-                window.location.reload();
-            }
+            + List
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- New List Modal -->
+<dialog id="new-list-modal"
+        class="m-auto w-[90%] max-w-sm rounded-xl
+               border border-zinc-700 bg-zinc-900
+               text-zinc-100 p-6 backdrop:bg-black/60">
+
+    <h2 class="text-xl font-semibold mb-4">
+        Create new list
+    </h2>
+
+    <form method="POST" action="{% url 'create_list' %}">
+
+        {% csrf_token %}
+
+        <div class="mb-4
+
+                    [&_input]:w-full
+                    [&_input]:p-3
+                    [&_input]:rounded-lg
+                    [&_input]:bg-(--background)
+                    [&_input]:border
+                    [&_input]:border-(--input-border)
+                    [&_input]:focus:outline-none
+                    [&_input]:focus:border-(--accent)">
+
+            <label for="{{ list_form.title.id_for_label }}"
+                   class="block text-sm text-zinc-400 mb-2">
+                List name
+            </label>
+
+            {{ list_form.title }}
+
+        </div>
+
+        <div class="flex justify-end gap-2">
+
+            <button type="button"
+                    onclick="document.getElementById('new-list-modal').close()"
+                    class="px-4 py-2 rounded-lg bg-zinc-800
+                           hover:bg-zinc-700 cursor-pointer">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="px-4 py-2 rounded-lg bg-(--accent)
+                           hover:bg-(--accent-hover)
+                           text-(--background)
+                           font-semibold cursor-pointer">
+                Create List
+            </button>
+
+        </div>
+    </form>
+
+</dialog>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+
+    // List dropdown
+    function toggleDropdown() {
+        document
+            .getElementById("list-dropdown")
+            .classList.toggle("hidden");
+    }
+
+    // Cross-off animation
+    document.querySelectorAll(".complete-form").forEach(form => {
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const task = form.closest(".task");
+
+            form.querySelector("button").disabled = true;
+
+            task.classList.add("completed");
+
+            setTimeout(() => {
+                task.classList.add("removing");
+            }, 600);
+
+            setTimeout(() => {
+                form.submit();
+            }, 850);
         });
 
-        // List dropdown functionality
-        function toggleDropdown() {
-            document
-                .getElementById("list-dropdown")
-                .classList.toggle("hidden");
-        }
+    });
 
-        //  animation: cross off task
-        //     delay form submission
-        //     Currently, clicking complete immediately submits the form to djagno. The page reloads before any
-        //     animation could finish
-        document.querySelectorAll(".complete-form").forEach(form => {
-            form.addEventListener("submit", event => {
-                event.preventDefault();
-
-                const task = form.closest(".task");
-
-                form.querySelector("button").disabled = true;
-
-                task.classList.add("completed");
-
-                setTimeout(() => {
-                    task.classList.add("removing");
-                }, 600);
-
-                setTimeout(() => {
-                    form.submit();
-                }, 850);
-            });
-        });
-
-    </script>
-    {% endblock %}
+</script>
+{% endblock %}

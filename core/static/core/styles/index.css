@@ -1,142 +1,11 @@
-body {
-    height: 100dvh;
-    overflow: hidden;
-}
-
-main {
-    min-height: 0;
-}
-.container{
-    width: min(800px, 100%);
-    flex: 1;
-    min-height: 0;
-    margin:  0 auto;
-    padding: 16px 4px;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Shared toolbar button styling */
-.toolbar button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    background: #18181b;
-    color: #a1a1aa;
-    border: 1px solid #3f3f46;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-}
-
-.toolbar button:hover {
-    background: #27272a;
-    color: #f4f4f5;
-}
-
-.toolbar button:active {
-    transform: scale(0.95);
-}
-
-/* Individual toolbar buttons */
-.btn-refresh {
-    width: 40px;
-    font-size: 24px;
-}
-
-.btn-new-list {
-    padding: 0 12px;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.task-list{
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-}
+/* Task completion animation */
 
 .task {
-
-    background: #18181b;
-    border: 1px solid #27272a;
-    border-radius: 8px;
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                background 0.2s ease;
 }
 
-.task h2 {
-    font-size: 16px;
-    font-weight: 400;
-}
-
-.task:hover {
-    background: #27272a;
-}
-
-.task input {
-    accent-color: #818cf8;
-    width: 16px;
-    height: 16px;
-}
-
-/* task form */
-.task-form {
-    display: flex;
-    flex-shrink: 0;
-    gap: 16px;
-    padding: 24px;
-    background: #18181b;
-    border: 1px solid #27272a;
-    border-radius: 12px;
-}
-
-.task-form h2 {
-    font-size: 18px;
-    font-weight: 600;
-}
-
-
-
-.task-form input[type=text] {
-    padding: 12px;
-    background: #09090b;
-    color: #f4f4f5;
-    border: 1px solid #3f3f46;
-    border-radius: 6px;
-    flex: 4;
-    min-width: 0;
-}
-
-.task-form input[type=text]:focus {
-    outline: none;
-    border-color: #818cf8;
-}
-
-.task-form input[type=checkbox] {
-    accent-color: #818cf8;
-}
-
-.task-form button {
-    padding: 12px;
-    background: #818cf8;
-    color: #09090b;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-    flex: 1;
-    white-space: nowrap;
-
-}
-
-.task-form button:hover {
-    background: #a5b4fc;
-}
-
-
-
-/* animation: cross off task */
 .task-name {
     position: relative;
     width: fit-content;
@@ -150,7 +19,7 @@ main {
     left: -3%;
     width: 106%;
     height: 2px;
-    background: #a1a1aa;
+    background: var(--text-muted);
     border-radius: 50%;
     transform: rotate(-3deg) scaleX(0);
     transform-origin: left;
@@ -165,43 +34,7 @@ main {
     color: #71717a;
 }
 
-.task {
-    transition: opacity 0.25s ease,
-                transform 0.25s ease;
-}
-
 .task.removing {
     opacity: 0;
     transform: translateX(10px);
-}
-
-/* Shared button styling */
-.task-controls button {
-    padding: 6px 12px;
-    border: none;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-/* Complete button */
-.btn-complete {
-    background: #163526;
-    color: #4ade80;
-}
-
-.btn-complete:hover {
-    background: #22543d;
-}
-
-/* Delete button */
-.btn-delete {
-    background: #391c22;
-    color: #f87171;
-}
-
-.btn-delete:hover {
-    background: #55252d;
 }
