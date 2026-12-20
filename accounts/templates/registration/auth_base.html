@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="w-full max-w-sm mx-auto my-auto px-4 py-8">
+
+    <div class="bg-(--surface) border border-(--border)
+                rounded-xl p-6">
+
+        <h1 class="text-2xl font-semibold text-center mb-6">
+            {% block auth_heading %}{% endblock %}
+        </h1>
+
+        <form method="POST" class="flex flex-col gap-4">
+
+            {% csrf_token %}
+
+            {% block auth_hidden_fields %}{% endblock %}
+
+            {% for hidden in form.hidden_fields %}
+                {{ hidden }}
+            {% endfor %}
+
+            <!-- General form errors -->
+            {% for error in form.non_field_errors %}
+                <div class="rounded-lg bg-red-500/10
+                            border border-red-500/20
+                            text-(--danger) text-sm p-3">
+                    {{ error }}
+                </div>
+            {% endfor %}
+
+            <!-- Form fields -->
+            {% for field in form.visible_fields %}
+
+                <div class="flex flex-col gap-1.5
+
+                            [&_input]:w-full
+                            [&_input]:min-w-0
+                            [&_input]:h-11
+                            [&_input]:px-3
+                            [&_input]:rounded-lg
+                            [&_input]:bg-(--background)
+                            [&_input]:border
+                            [&_input]:border-(--input-border)
+                            [&_input]:focus:outline-none
+                            [&_input]:focus:border-(--accent)
+                            [&_input]:transition-colors">
+
+                    <label for="{{ field.id_for_label }}"
+                           class="text-sm font-medium text-(--text-muted)">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="text-xs text-(--text-muted)
+                                    leading-relaxed
+
+                                    [&_ul]:list-disc
+                                    [&_ul]:pl-4
+                                    [&_li]:mt-1">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="text-sm text-(--danger)">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <!-- Submit button -->
+            <button type="submit"
+                    class="w-full h-11 mt-2
+                           rounded-lg bg-(--accent)
+                           text-(--background) font-semibold
+                           hover:bg-(--accent-hover)
+                           cursor-pointer transition-colors">
+
+                {% block auth_button %}{% endblock %}
+
+            </button>
+
+        </form>
+
+        <!-- Account navigation -->
+        <div class="text-center text-sm text-(--text-muted) mt-5">
+            {% block auth_footer %}{% endblock %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

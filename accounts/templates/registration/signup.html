@@ -1,0 +1,16 @@
+{% extends "registration/auth_base.html" %}
+
+{% block title %}Sign Up | HomeBase{% endblock %}
+
+{% block auth_heading %}Create an account{% endblock %}
+
+{% block auth_button %}Create account{% endblock %}
+
+{% block auth_footer %}
+    Already have an account?
+
+    <a href="{% url 'login' %}"
+       class="text-(--accent) hover:underline font-medium">
+        Log in
+    </a>
+{% endblock %}

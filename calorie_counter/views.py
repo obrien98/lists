@@ -2,16 +2,25 @@ from django.shortcuts import render, redirect
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.http import HttpResponseBadRequest
+from django.contrib.auth.decorators import login_required
 
 from .models import Food, LogEntry
 from .forms import FoodForm, LogEntryForm, QuickEntryForm
 
-# Create your views here.
+
+# @login_required
+# def dashboard_view(request):
+#     # Only fetch items belonging to the currently logged-in user
+#     user_logs = FoodLog.objects.filter(user=request.user)
+#     return render(request, "dashboard.html", {"logs": user_logs})
+
+
+@login_required
 def index(request):
 
     # get LogEntry data
     today = timezone.localdate()
-    daily_log = LogEntry.objects.filter(created_at__date=today).select_related("food")
+    daily_log = LogEntry.objects.filter(user=request.user).filter(created_at__date=today).select_related("food")
         # With select_related() You're explicitly telling Django:
         # I'm going to need the associated Food objects too. Retrieve them at the same time.
         #Django accomplishes this using a SQL JOIN.
@@ -29,6 +38,7 @@ def index(request):
     }
     return render(request, 'calorie_counter/index.html', context)
 
+@login_required
 def add_food(request):
     if(request.method == "POST"):
         form = FoodForm(request.POST)
@@ -36,6 +46,7 @@ def add_food(request):
             form.save()
     return redirect('food_log_home')
 
+@login_required
 def add_log_entry(request):
     if(request.method == "POST"):
         form = LogEntryForm(request.POST)
@@ -43,7 +54,7 @@ def add_log_entry(request):
             form.save()
     return redirect('food_log_home')
 
-
+@login_required
 @require_POST
 def add_quick_entry(request):
     form = QuickEntryForm(request.POST)

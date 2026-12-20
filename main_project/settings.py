@@ -33,8 +33,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'accounts.apps.AccountsConfig',
     'core.apps.CoreConfig',
-    'calorie_counter.apps.CalorieCounterConfig'
+    'calorie_counter.apps.CalorieCounterConfig',
+
 ]
 
 MIDDLEWARE = [
@@ -121,3 +123,9 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "index"
+LOGOUT_REDIRECT_URL = "login"

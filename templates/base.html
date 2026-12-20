@@ -15,8 +15,9 @@
 </head>
 <body class="dark-mode min-h-dvh flex flex-col {% block extra_body_classes %}{% endblock %}">
     <header class="bg-(--surface) border-b border-(--border) shrink-0">
-        <nav class="max-w-[1000px] mx-auto px-4 h-16
-                    flex items-center justify-between gap-3">
+
+        <nav class="max-w-[1000px] mx-auto px-4 py-2 min-h-16
+                    flex flex-wrap items-center justify-between gap-3">
 
             <!-- Brand -->
             <a href="{% url 'index' %}"
@@ -24,35 +25,90 @@
                 Home<span class="text-(--accent)">Base</span>
             </a>
 
-            <!-- Navigation links -->
-            <div class="flex items-center gap-1 text-sm font-medium">
+            <!-- Navigation -->
+            <div class="flex flex-wrap items-center gap-2
+                        text-sm font-medium">
 
-                <a href="{% url 'index' %}"
-                   class="px-3 py-2 rounded-lg transition-colors
-                   {% if request.resolver_match.url_name == 'index' %}
-                       bg-indigo-500/15 text-(--accent)
-                   {% else %}
-                       text-(--text-muted) hover:bg-zinc-800
-                   {% endif %}">
-                    Lists
-                </a>
+                <!-- Application links -->
+                <div class="flex items-center gap-1">
 
-                <a href="{% url 'food_log_home' %}"
-                   class="px-3 py-2 rounded-lg transition-colors whitespace-nowrap
-                   {% if request.resolver_match.url_name == 'food_log_home' %}
-                       bg-indigo-500/15 text-(--accent)
-                   {% else %}
-                       text-(--text-muted) hover:bg-zinc-800
-                   {% endif %}">
-                    Food Journal
-                </a>
+                    <a href="{% url 'index' %}"
+                       class="px-3 py-2 rounded-lg transition-colors
+                              {% if request.resolver_match.url_name == 'index' %}
+                                  bg-indigo-500/15 text-(--accent)
+                              {% else %}
+                                  text-(--text-muted) hover:bg-zinc-800
+                              {% endif %}">
+                        Lists
+                    </a>
 
+                    <a href="{% url 'food_log_home' %}"
+                       class="px-3 py-2 rounded-lg transition-colors whitespace-nowrap
+                              {% if request.resolver_match.url_name == 'food_log_home' %}
+                                  bg-indigo-500/15 text-(--accent)
+                              {% else %}
+                                  text-(--text-muted) hover:bg-zinc-800
+                              {% endif %}">
+                        Food Journal
+                    </a>
+
+                </div>
+
+                <!-- Vertical divider -->
+                <div class="w-px h-6 bg-zinc-700 shrink-0"
+                     aria-hidden="true"></div>
+
+                <!-- Authentication -->
+                <div class="flex items-center gap-1">
+
+                    {% if user.is_authenticated %}
+
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="px-3 py-2 rounded-lg whitespace-nowrap
+                                           text-(--text-muted) hover:bg-zinc-800
+                                           cursor-pointer transition-colors">
+                                Log out
+                            </button>
+                        </form>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="px-3 py-2 rounded-lg whitespace-nowrap
+                                  transition-colors
+                                  {% if request.resolver_match.url_name == 'login' %}
+                                      bg-indigo-500/15 text-(--accent)
+                                  {% else %}
+                                      text-(--text-muted) hover:bg-zinc-800
+                                  {% endif %}">
+                            Log in
+                        </a>
+
+                        <a href="{% url 'signup' %}"
+                           class="px-3 py-2 rounded-lg whitespace-nowrap
+                                  transition-colors
+                                  {% if request.resolver_match.url_name == 'signup' %}
+                                      bg-indigo-500/15 text-(--accent)
+                                  {% else %}
+                                      text-(--text-muted) hover:bg-zinc-800
+                                  {% endif %}">
+                            Sign up
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Refresh -->
                 <button type="button"
                         onclick="window.location.reload()"
                         aria-label="Refresh page"
                         title="Refresh page"
-                        class="w-9 h-9 shrink-0 flex items-center justify-center
-                               rounded-lg border border-zinc-700
+                        class="w-9 h-9 ml-1 shrink-0 flex items-center
+                               justify-center rounded-lg border border-zinc-700
                                text-(--text-muted) text-2xl
                                hover:bg-zinc-800 hover:text-white
                                cursor-pointer transition-colors">

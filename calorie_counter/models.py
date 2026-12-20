@@ -1,14 +1,19 @@
 from django.db import models
 from django.core.validators import MinValueValidator
 from django.core.exceptions import ValidationError
+from django.conf import settings
 
-# Create your models here.
 
 
 class Food(models.Model):
     """
     Food(name='Peanut Butter', calories=190, numUnits=32, unit='grams')
     """
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="user_foods"
+    )
     name = models.CharField(max_length=200)
     calories = models.DecimalField(
         max_digits = 6,
@@ -39,6 +44,11 @@ class Food(models.Model):
 
 
 class LogEntry(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="log_entrys"
+    )
 
     food = models.ForeignKey(
         Food,
