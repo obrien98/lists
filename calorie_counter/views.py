@@ -43,7 +43,9 @@ def add_food(request):
     if(request.method == "POST"):
         form = FoodForm(request.POST)
         if form.is_valid():
-            form.save()
+            food = form.save(commit=False)
+            food.user = request.user
+            food.save()
     return redirect('food_log_home')
 
 @login_required
@@ -51,8 +53,12 @@ def add_log_entry(request):
     if(request.method == "POST"):
         form = LogEntryForm(request.POST)
         if form.is_valid():
-            form.save()
-    return redirect('food_log_home')
+            entry = form.save(commit=False)
+            entry.user = request.user
+            entry.save()
+            return redirect('food_log_home')
+    return HttpResponseBadRequest(form.errors.as_text())
+
 
 @login_required
 @require_POST
@@ -60,7 +66,9 @@ def add_quick_entry(request):
     form = QuickEntryForm(request.POST)
 
     if form.is_valid():
-        form.save()
+        entry = form.save(commit=False)
+        entry.user = request.user
+        entry.save()
         return redirect("food_log_home")
 
     return HttpResponseBadRequest(form.errors.as_text())

@@ -29,6 +29,7 @@ def index(request):
             # 3) Access sanitized data via form.cleaned_data (or form.save() for ModelForms)
             task = form.save(commit=False)
             task.list = selected_list
+            task.user = request.user
             task.save()
 
             # 4) Always redirect after a successful POST to prevent duplicate submissions
@@ -78,7 +79,9 @@ def create_list(request):
     form = ListForm(request.POST)
 
     if form.is_valid():
-        new_list = form.save()
+        new_list = form.save(commit=False)
+        new_list.user = request.user
+        new_list.save()
 
         return redirect(
             reverse("index", query={"list": new_list.id})

@@ -8,7 +8,7 @@ from .models import Food, LogEntry
 class FoodForm(forms.ModelForm):
     class Meta:
         model = Food
-        fields = "__all__"
+        fields = ["name", "calories", "numUnits", "unit"]
 
         labels = {
             "numUnits": "Serving Size",
@@ -52,7 +52,7 @@ class FoodSelect(forms.Select):
 class LogEntryForm(forms.ModelForm):
     class Meta:
         model = LogEntry
-        fields = "__all__"
+        fields =  ["food", "amount"]
 
         widgets = {
             "food": FoodSelect(),
