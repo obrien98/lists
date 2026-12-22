@@ -1,2 +1,8 @@
-implement quick entry form
-display daily food log
+- add macro nutrients tracking 
+- add ai generated guesstimation via description or uploaded image 
+     - https://huggingface.co/jc-builds/CalorieCLIP
+- add ability to edit LogEntry and Food objects 
+
+- add ability to share/collaborate on lists  
+
+

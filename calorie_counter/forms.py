@@ -1,5 +1,6 @@
 # Library imports
 from django import forms
+from django.db.models.functions import Lower
 
 # Local project imports
 from .models import Food, LogEntry
@@ -33,7 +34,6 @@ class FoodForm(forms.ModelForm):
 
 # Custom dropdown widget
 class FoodSelect(forms.Select):
-
     def create_option(self, *args, **kwargs):
         option = super().create_option(*args, **kwargs)
 
@@ -60,8 +60,10 @@ class LogEntryForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
         self.fields["food"].empty_label = "Select a Food"
+        self.fields["food"].queryset = (
+            self.fields["food"].queryset.order_by(Lower("name"), "name")
+        )
 
 class QuickEntryForm(forms.ModelForm):
     class Meta:

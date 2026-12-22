@@ -4,14 +4,45 @@
 {% block title %}Calorie Log{% endblock %}
 
 {% block content %}
+
+
    <div class="
        grid md:grid-cols-3
 
-       max-w-[1000px]
+       max-w-[1200px]
 
        mx-auto mt-10
        ">
-       <div name='daily-entry-form-and-daily-log-container' class="md:col-span-2 md:col-start-2 md:col-end-4">
+           <!-- Food Journal Navigation -->
+           <nav aria-label="Food Journal navigation"
+                class="md:col-span-3 flex items-center justify-center
+                       gap-1 p-1
+                       bg-zinc-950 rounded-lg">
+
+               <a href="{% url 'food_log_home' %}"
+                  class="px-4 py-2 rounded-md text-sm font-medium
+                         whitespace-nowrap transition-colors
+                         {% if request.resolver_match.url_name == 'food_log_home' %}
+                             bg-indigo-500/15 text-(--accent)
+                         {% else %}
+                             text-(--text-muted) hover:bg-zinc-800
+                         {% endif %}">
+                   Daily Log
+               </a>
+
+               <a href=""
+                  class="px-4 py-2 rounded-md text-sm font-medium
+                         whitespace-nowrap transition-colors
+                         {% if request.resolver_match.url_name == 'manage_food_db' %}
+                             bg-indigo-500/15 text-(--accent)
+                         {% else %}
+                             text-(--text-muted) hover:bg-zinc-800
+                         {% endif %}">
+                   Manage Food DB
+               </a>
+
+           </nav>
+       <div name='daily-entry-form-and-daily-log-container' class="md:col-span-2 md:col-start-2 md:col-end-4 md:order-3">
            <!-- Daily Entry Form -->
            <!-- Daily Entry Section -->
            <div class="p-5 bg-(--surface) border border-(--border)
@@ -209,7 +240,11 @@
        <form method="POST"
              action="{% url 'add_food' %}"
              class="
-                    md:order-first
+                    hidden
+                    md:block
+                    md:order-2
+
+
                     p-5
                     bg-(--surface) border border-(--border)
                     rounded-xl
