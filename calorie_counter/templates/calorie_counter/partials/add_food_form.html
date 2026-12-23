@@ -1,55 +1,26 @@
-       <form method="POST"
-             action="{% url 'add_food' %}"
-             class="
-                    p-5
-                    bg-(--surface) border border-(--border)
-                    rounded-xl
-
-                    [&_input]:w-full
-                    [&_input]:min-w-0
-                    [&_input]:rounded-full
-                    [&_input]:border
-                    [&_input]:border-zinc-700
-                    [&_input]:bg-(--background)
-                    [&_input]:p-2
-                    [&_input]:text-center
-                    [&_input]:focus:outline-none
-                    [&_input]:focus:border-(--accent)
-                    [&_input]:transition-colors
-
-                    [&_select]:rounded-full
-                    [&_select]:border
-                    [&_select]:border-zinc-700
-                    [&_select]:bg-(--background)
-                    [&_select]:p-2">
-
-           {% csrf_token %}
-
-           <h2 class='text-center mb-4'>Add Food to Database</h2>
-
-           <div class="grid grid-cols-[2fr_minmax(0,3fr)] items-center gap-3">
-               {{ food_form.name.label_tag }}
-               {{ food_form.name }}
-               {{ food_form.calories.label_tag }}
-               {{ food_form.calories }}
-               {{ food_form.numUnits.label_tag }}
-               <div class="flex gap-2 min-w-0
-                           [&_input]:flex-1
-                           [&_select]:shrink-0">
-                   {{ food_form.numUnits }}
-                   {{ food_form.unit }}
-               </div>
-               <input type="hidden"
-                      name="return_to"
-                      value="{{ request.resolver_match.url_name }}">
-           </div>
-           <div class="flex justify-center mt-4">
-               <button type="submit"
-                       class="rounded-full bg-(--accent)
-                              text-(--background) font-semibold
-                              px-5 py-2 cursor-pointer
-                              hover:bg-indigo-300 transition-colors">
-                   Add Food to DB
-               </button>
-           </div>
-       </form>
+<form method="post"
+      action="{% url 'add_food' %}"
+      class="p-5 bg-(--surface) border border-(--border) rounded-xl [&_input]:w-full [&_input]:min-w-0 [&_input]:rounded-full [&_input]:border [&_input]:border-zinc-700 [&_input]:bg-(--background) [&_input]:p-2 [&_input]:text-center [&_input]:focus:outline-none [&_input]:focus:border-(--accent) [&_input]:transition-colors [&_select]:rounded-full [&_select]:border [&_select]:border-zinc-700 [&_select]:bg-(--background) [&_select]:p-2">
+    {% csrf_token %}
+    <h2 class="text-center mb-4">Add Food to Database</h2>
+    <div class="grid grid-cols-[2fr_minmax(0,3fr)] items-center gap-3">
+        {{ food_form.name.label_tag }}
+        {{ food_form.name }}
+        {{ food_form.calories.label_tag }}
+        {{ food_form.calories }}
+        {{ food_form.numUnits.label_tag }}
+        <div class="flex gap-2 min-w-0 [&_input]:flex-1 [&_select]:shrink-0">
+            {{ food_form.numUnits }}
+            {{ food_form.unit }}
+        </div>
+        <input type="hidden"
+               name="return_to"
+               value="{{ request.resolver_match.url_name }}">
+    </div>
+    <div class="flex justify-center mt-4">
+        <button type="submit"
+                class="rounded-full bg-(--accent) text-(--background) font-semibold px-5 py-2 cursor-pointer hover:bg-indigo-300 transition-colors">
+            Add Food to DB
+        </button>
+    </div>
+</form>

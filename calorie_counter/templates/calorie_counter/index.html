@@ -1,224 +1,115 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block title %}Calorie Log{% endblock %}
-
 {% block content %}
-
-
-   <div class="
-       grid md:grid-cols-3
-
-       max-w-[1200px]
-
-       mx-auto mt-10
-       ">
-           <!-- Food Journal Navigation -->
-           <div class="md:col-span-3 ">
-               {% include "calorie_counter/partials/navigation.html" %}
-           </div>
-       <div name='daily-entry-form-and-daily-log-container' class="md:col-span-2 md:col-start-2 md:col-end-4 md:order-3">
-           <!-- Daily Entry Form -->
-           <!-- Daily Entry Section -->
-           <div class="p-5 bg-(--surface) border border-(--border)
-                       rounded-xl
-
-                       [&_input]:w-full
-                       [&_input]:min-w-0
-                       [&_input]:h-10
-                       [&_input]:rounded-full
-                       [&_input]:border
-                       [&_input]:border-zinc-700
-                       [&_input]:bg-(--background)
-                       [&_input]:p-2
-                       [&_input]:text-center
-                       [&_input]:focus:outline-none
-                       [&_input]:focus:border-(--accent)
-                       [&_input]:transition-colors
-
-                       [&_select]:w-full
-                       [&_select]:h-10
-                       [&_select]:rounded-full
-                       [&_select]:border
-                       [&_select]:border-zinc-700
-                       [&_select]:bg-(--background)
-                       [&_select]:p-2
-                       [&_select]:focus:outline-none
-                       [&_select]:focus:border-(--accent)">
-
-               <h2 class="text-center font-semibold mb-4">
-                   Daily Entry
-               </h2>
-
-               <!-- Entry Type Toggle -->
-               <div class="flex gap-1 p-1 mb-4
-                           bg-(--background) rounded-lg">
-
-                   <button type="button"
-                           id="saved-food-btn"
-                           aria-pressed="true"
-                           onclick="switchEntryMode('saved')"
-                           class="flex-1 rounded-md py-2 text-sm
-                                  cursor-pointer
-                                  text-(--text-muted)
-                                  aria-pressed:bg-zinc-800
-                                  aria-pressed:text-(--text)">
-                       Saved Food
-                   </button>
-
-                   <button type="button"
-                           id="quick-entry-btn"
-                           aria-pressed="false"
-                           onclick="switchEntryMode('quick')"
-                           class="flex-1 rounded-md py-2 text-sm
-                                  cursor-pointer
-                                  text-(--text-muted)
-                                  aria-pressed:bg-zinc-800
-                                  aria-pressed:text-(--text)">
-                       Quick Entry
-                   </button>
-
-               </div>
-
-               <!-- Saved Food Form -->
-               <form id="saved-food-form"
-                     method="POST"
-                     action="{% url 'add_log_entry' %}">
-
-                   {% csrf_token %}
-
-                   <div class="flex items-center gap-2">
-
-                       <div class="flex-[2] min-w-0">
-                           {{ log_entry_form.food }}
-                       </div>
-
-                       <div class="relative flex-1 min-w-0
-                                   [&_input]:pr-12">
-
-                           {{ log_entry_form.amount }}
-
-                           <span id="amount-unit"
-                                 class="absolute right-3 top-1/2
-                                        -translate-y-1/2 text-sm
-                                        text-(--text-muted)
-                                        pointer-events-none">
-                           </span>
-
-                       </div>
-
-                       <button type="submit"
-                               class="h-10 shrink-0 whitespace-nowrap
-                                      rounded-full bg-(--accent)
-                                      text-(--background) font-semibold
-                                      px-3 cursor-pointer
-                                      hover:bg-indigo-300 transition-colors">
-                           + Add
-                       </button>
-
-                   </div>
-               </form>
-
-               <!-- Quick Entry Form -->
-               <form id="quick-entry-form"
-                     method="POST"
-                     action="{% url 'add_quick_entry' %}"
-                     hidden>
-
-                   {% csrf_token %}
-
-                   <div class="flex items-center gap-2">
-
-                       <div class="flex-[2] min-w-0">
-                           {{ quick_entry_form.description }}
-                       </div>
-
-                       <div class="flex-1 min-w-0">
-                           {{ quick_entry_form.estimated_calories }}
-                       </div>
-
-                       <button type="submit"
-                               class="h-10 shrink-0 whitespace-nowrap
-                                      rounded-full bg-(--accent)
-                                      text-(--background) font-semibold
-                                      px-3 cursor-pointer
-                                      hover:bg-indigo-300 transition-colors">
-                           + Add
-                       </button>
-
-                   </div>
-               </form>
-
-           </div>
-
-          <!-- Display Food Log -->
-          <div class="food-log p-5 bg-(--surface) border border-(--border) rounded-xl">
-              <h2 class="text-lg font-semibold text-center mb-5">
-                  Daily Food Log
-              </h2>
-              <table class="w-full text-sm border-collapse">
-                  <thead class="text-(--text-muted) border-b border-zinc-700">
-                      <tr>
-                          <th class="text-left font-medium pb-3">Entry</th>
-                          <th class="text-right font-medium pb-3">Amount</th>
-                          <th class="text-right font-medium pb-3">Calories</th>
-                      </tr>
-                  </thead>
-
-                  <tbody class="divide-y divide-(--border)">
-                      {% for entry in daily_log_entry_objs %}
-                          <tr class="hover:bg-zinc-800/50 transition-colors">
-                              <td class="py-3 pr-2">
-                                {{ entry.name }}
-                              </td>
-                              <td class="py-3 text-right text-(--text-muted)
-                                         whitespace-nowrap">
-                                  {% if entry.food %}
-                                      {{ entry.amount|floatformat:-2 }} {{ entry.food.unit }}
-                                  {% else %}
-                                      —
-                                  {% endif %}
-                              </td>
-                              <td class="py-3 text-right tabular-nums">
-                                  {{ entry.get_total_calories|floatformat:-2 }}
-                              </td>
-                          </tr>
-                      {% empty %}
-                          <tr>
-                              <td colspan="3"
-                                  class="py-6 text-center text-(--text-muted)">
-                                  No entries today
-                              </td>
-                          </tr>
-                      {% endfor %}
-                  </tbody>
-                  <tfoot class="border-t border-zinc-700">
-                      <tr>
-                          <th colspan="2" class="pt-4 text-left font-semibold">
-                              Total
-                          </th>
-                          <td class="pt-4 text-right text-xl font-semibold
-                                     text-(--accent) tabular-nums">
-                              {{ total_calories|floatformat:-2 }}
-                          </td>
-                      </tr>
-                  </tfoot>
-              </table>
-          </div>
-       </div>
-
-       <!-- Add Food to DB Form -->
-       <div class="hidden md:block md:order-2">
-           {% include "calorie_counter/partials/add_food_form.html" %}
-       </div>
-   </div>
-
-
-
-
+    f
+    <div class="grid md:grid-cols-3 max-w-[1200px] mx-auto mt-10">
+        <!-- Food Journal Navigation -->
+        <div class="md:col-span-3">{% include "calorie_counter/partials/navigation.html" %}</div>
+        <div name='daily-entry-form-and-daily-log-container'
+             class="md:col-span-2 md:col-start-2 md:col-end-4 md:order-3">
+            <!-- Daily Entry Form -->
+            <!-- Daily Entry Section -->
+            <div class="p-5 bg-(--surface) border border-(--border) rounded-xl [&_input]:w-full [&_input]:min-w-0 [&_input]:h-10 [&_input]:rounded-full [&_input]:border [&_input]:border-zinc-700 [&_input]:bg-(--background) [&_input]:p-2 [&_input]:text-center [&_input]:focus:outline-none [&_input]:focus:border-(--accent) [&_input]:transition-colors [&_select]:w-full [&_select]:h-10 [&_select]:rounded-full [&_select]:border [&_select]:border-zinc-700 [&_select]:bg-(--background) [&_select]:p-2 [&_select]:focus:outline-none [&_select]:focus:border-(--accent)">
+                <h2 class="text-center font-semibold mb-4">Daily Entry</h2>
+                <!-- Entry Type Toggle -->
+                <div class="flex gap-1 p-1 mb-4 bg-(--background) rounded-lg">
+                    <button type="button"
+                            id="saved-food-btn"
+                            aria-pressed="true"
+                            onclick="switchEntryMode('saved')"
+                            class="flex-1 rounded-md py-2 text-sm cursor-pointer text-(--text-muted) aria-pressed:bg-zinc-800 aria-pressed:text-(--text)">
+                        Saved Food
+                    </button>
+                    <button type="button"
+                            id="quick-entry-btn"
+                            aria-pressed="false"
+                            onclick="switchEntryMode('quick')"
+                            class="flex-1 rounded-md py-2 text-sm cursor-pointer text-(--text-muted) aria-pressed:bg-zinc-800 aria-pressed:text-(--text)">
+                        Quick Entry
+                    </button>
+                </div>
+                <!-- Saved Food Form -->
+                <form id="saved-food-form" method="post" action="{% url 'add_log_entry' %}">
+                    {% csrf_token %}
+                    <div class="flex items-center gap-2">
+                        <div class="flex-[2] min-w-0">{{ log_entry_form.food }}</div>
+                        <div class="relative flex-1 min-w-0 [&_input]:pr-12">
+                            {{ log_entry_form.amount }}
+                            <span id="amount-unit"
+                                  class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-(--text-muted) pointer-events-none">
+                            </span>
+                        </div>
+                        <button type="submit"
+                                class="h-10 shrink-0 whitespace-nowrap rounded-full bg-(--accent) text-(--background) font-semibold px-3 cursor-pointer hover:bg-indigo-300 transition-colors">
+                            + Add
+                        </button>
+                    </div>
+                </form>
+                <!-- Quick Entry Form -->
+                <form id="quick-entry-form"
+                      method="post"
+                      action="{% url 'add_quick_entry' %}"
+                      hidden>
+                    {% csrf_token %}
+                    <div class="flex items-center gap-2">
+                        <div class="flex-[2] min-w-0">{{ quick_entry_form.description }}</div>
+                        <div class="flex-1 min-w-0">{{ quick_entry_form.estimated_calories }}</div>
+                        <button type="submit"
+                                class="h-10 shrink-0 whitespace-nowrap rounded-full bg-(--accent) text-(--background) font-semibold px-3 cursor-pointer hover:bg-indigo-300 transition-colors">
+                            + Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- Display Food Log -->
+            <div class="food-log p-5 bg-(--surface) border border-(--border) rounded-xl">
+                <h2 class="text-lg font-semibold text-center mb-5">Daily Food Log</h2>
+                <table class="w-full text-sm border-collapse">
+                    <thead class="text-(--text-muted) border-b border-zinc-700">
+                        <tr>
+                            <th class="text-left font-medium pb-3">Entry</th>
+                            <th class="text-right font-medium pb-3">Amount</th>
+                            <th class="text-right font-medium pb-3">Calories</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-(--border)">
+                        {% for entry in daily_log_entry_objs %}
+                            <tr class="hover:bg-zinc-800/50 transition-colors">
+                                <td class="py-3 pr-2">{{ entry.name }}</td>
+                                <td class="py-3 text-right text-(--text-muted) whitespace-nowrap">
+                                    {% if entry.food %}
+                                        {{ entry.amount|floatformat:-2 }} {{ entry.food.unit }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td class="py-3 text-right tabular-nums">
+                                    {{ entry.get_total_calories|floatformat:-2 }}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="py-6 text-center text-(--text-muted)">No entries today</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot class="border-t border-zinc-700">
+                        <tr>
+                            <th colspan="2" class="pt-4 text-left font-semibold">Total</th>
+                            <td class="pt-4 text-right text-xl font-semibold text-(--accent) tabular-nums">
+                                {{ total_calories|floatformat:-2 }}
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <!-- Add Food to DB Form -->
+        <div class="hidden md:block md:order-2">{% include "calorie_counter/partials/add_food_form.html" %}</div>
+    </div>
 {% endblock %}
-
-    {% block extra_js %}
+{% block extra_js %}
     <script src="{% static 'calorie_counter/js/food_form.js' %}"></script>
     <script>
         // dynamic unit suffix
@@ -248,4 +139,4 @@
                 .setAttribute("aria-pressed", isQuick);
         }
     </script>
-    {% endblock %}
+{% endblock %}
