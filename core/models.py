@@ -15,20 +15,7 @@ class List(models.Model):
         return self.title
 
 
-class BaseTaskItem(models.Model):
-    task = models.CharField(max_length=200)
-    is_complete = models.BooleanField(default=False, verbose_name="Is Complete")
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        abstract = True
-
-    def __str__(self):
-        return self.task
-
-
-class Task(BaseTaskItem):
+class Task(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -39,11 +26,17 @@ class Task(BaseTaskItem):
         on_delete=models.CASCADE,
         related_name="tasks",
     )
-
-
-class SubTask(BaseTaskItem):
     parent = models.ForeignKey(
-        Task,
+        "self",
         on_delete=models.CASCADE,
+        null=True,
+        blank=True,
         related_name="subtasks",
     )
+    task = models.CharField(max_length=200)
+    is_complete = models.BooleanField(default=False, verbose_name="Is Complete")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.task
