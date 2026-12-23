@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Manage Food DB{% endblock %}
+
+{% block content %}
+
+    <div class="w-full max-w-[1200px] mx-auto mt-10 px-4">
+
+        {% include "calorie_counter/partials/navigation.html" %}
+
+        <div class="max-w-md mx-auto">
+            {% include "calorie_counter/partials/add_food_form.html" %}
+        </div>
+
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'calorie_counter/js/food_form.js' %}"></script>
+{% endblock %}

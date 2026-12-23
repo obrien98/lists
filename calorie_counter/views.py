@@ -72,3 +72,15 @@ def add_quick_entry(request):
         return redirect("food_log_home")
 
     return HttpResponseBadRequest(form.errors.as_text())
+
+@login_required
+def manage_food_db(request):
+    context = {
+        "food_form": FoodForm(),
+    }
+
+    return render(
+        request,
+        "calorie_counter/manage_food_db.html",
+        context
+    )

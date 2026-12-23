@@ -14,4 +14,10 @@ urlpatterns = [
         calorie_counter_views.add_quick_entry,
         name="add_quick_entry",
     ),
+
+    path(
+        "manage-food/",
+        calorie_counter_views.manage_food_db,
+        name="manage_food_db"
+    ),
 ]

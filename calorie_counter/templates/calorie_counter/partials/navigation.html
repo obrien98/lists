@@ -1,0 +1,27 @@
+<nav aria-label="Food Journal navigation"
+class="flex items-center justify-center
+        gap-1 p-1
+        bg-zinc-950 rounded-lg">
+
+<a href="{% url 'food_log_home' %}"
+    class="px-4 py-2 rounded-md text-sm font-medium
+            whitespace-nowrap transition-colors
+            {% if request.resolver_match.url_name == 'food_log_home' %}
+                bg-indigo-500/15 text-(--accent)
+            {% else %}
+                text-(--text-muted) hover:bg-zinc-800
+            {% endif %}">
+    Daily Log
+</a>
+
+<a href="{% url 'manage_food_db' %}"
+    class="px-4 py-2 rounded-md text-sm font-medium
+            whitespace-nowrap transition-colors
+            {% if request.resolver_match.url_name == 'manage_food_db' %}
+                bg-indigo-500/15 text-(--accent)
+            {% else %}
+                text-(--text-muted) hover:bg-zinc-800
+            {% endif %}">
+    Manage Food DB
+</a>
+</nav>

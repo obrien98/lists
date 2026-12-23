@@ -14,34 +14,9 @@
        mx-auto mt-10
        ">
            <!-- Food Journal Navigation -->
-           <nav aria-label="Food Journal navigation"
-                class="md:col-span-3 flex items-center justify-center
-                       gap-1 p-1
-                       bg-zinc-950 rounded-lg">
-
-               <a href="{% url 'food_log_home' %}"
-                  class="px-4 py-2 rounded-md text-sm font-medium
-                         whitespace-nowrap transition-colors
-                         {% if request.resolver_match.url_name == 'food_log_home' %}
-                             bg-indigo-500/15 text-(--accent)
-                         {% else %}
-                             text-(--text-muted) hover:bg-zinc-800
-                         {% endif %}">
-                   Daily Log
-               </a>
-
-               <a href=""
-                  class="px-4 py-2 rounded-md text-sm font-medium
-                         whitespace-nowrap transition-colors
-                         {% if request.resolver_match.url_name == 'manage_food_db' %}
-                             bg-indigo-500/15 text-(--accent)
-                         {% else %}
-                             text-(--text-muted) hover:bg-zinc-800
-                         {% endif %}">
-                   Manage Food DB
-               </a>
-
-           </nav>
+           <div class="md:col-span-3 ">
+               {% include "calorie_counter/partials/navigation.html" %}
+           </div>
        <div name='daily-entry-form-and-daily-log-container' class="md:col-span-2 md:col-start-2 md:col-end-4 md:order-3">
            <!-- Daily Entry Form -->
            <!-- Daily Entry Section -->
@@ -232,68 +207,10 @@
           </div>
        </div>
 
-
-
-
-
        <!-- Add Food to DB Form -->
-       <form method="POST"
-             action="{% url 'add_food' %}"
-             class="
-                    hidden
-                    md:block
-                    md:order-2
-
-
-                    p-5
-                    bg-(--surface) border border-(--border)
-                    rounded-xl
-
-                    [&_input]:w-full
-                    [&_input]:min-w-0
-                    [&_input]:rounded-full
-                    [&_input]:border
-                    [&_input]:border-zinc-700
-                    [&_input]:bg-(--background)
-                    [&_input]:p-2
-                    [&_input]:text-center
-                    [&_input]:focus:outline-none
-                    [&_input]:focus:border-(--accent)
-                    [&_input]:transition-colors
-
-                    [&_select]:rounded-full
-                    [&_select]:border
-                    [&_select]:border-zinc-700
-                    [&_select]:bg-(--background)
-                    [&_select]:p-2">
-
-           {% csrf_token %}
-
-           <h2 class='text-center mb-4'>Add Food to Database</h2>
-
-           <div class="grid grid-cols-[2fr_minmax(0,3fr)] items-center gap-3">
-               {{ food_form.name.label_tag }}
-               {{ food_form.name }}
-               {{ food_form.calories.label_tag }}
-               {{ food_form.calories }}
-               {{ food_form.numUnits.label_tag }}
-               <div class="flex gap-2 min-w-0
-                           [&_input]:flex-1
-                           [&_select]:shrink-0">
-                   {{ food_form.numUnits }}
-                   {{ food_form.unit }}
-               </div>
-           </div>
-           <div class="flex justify-center mt-4">
-               <button type="submit"
-                       class="rounded-full bg-(--accent)
-                              text-(--background) font-semibold
-                              px-5 py-2 cursor-pointer
-                              hover:bg-indigo-300 transition-colors">
-                   Add Food to DB
-               </button>
-           </div>
-       </form>
+       <div class="hidden md:block md:order-2">
+           {% include "calorie_counter/partials/add_food_form.html" %}
+       </div>
    </div>
 
 
@@ -302,23 +219,8 @@
 {% endblock %}
 
     {% block extra_js %}
+    <script src="{% static 'calorie_counter/js/food_form.js' %}"></script>
     <script>
-
-        // dynamic fixed serving
-        const numUnits = document.getElementById("id_numUnits");
-        const unitSelect = document.getElementById("id_unit");
-
-        unitSelect.addEventListener("change", () => {
-          if(unitSelect.value == 'serving'){
-            numUnits.value = 1;
-            numUnits.readOnly = true;
-          }
-          else {
-                  numUnits.readOnly = false;
-                  numUnits.value = null;
-          }
-        });
-
         // dynamic unit suffix
         const foodSelect = document.getElementById("id_food");
         const amountInput = document.getElementById("id_amount");
