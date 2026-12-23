@@ -1,12 +1,13 @@
 # standard library imports
-from django.shortcuts import render, redirect, get_object_or_404, reverse
-from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render, reverse
+from django.views.decorators.http import require_POST
 
+from .forms import ListForm, TaskForm
 
 # local project imports
-from .models import Task, List
-from .forms import TaskForm, ListForm
+from .models import List, Task
+
 
 @login_required
 def index(request):
@@ -15,16 +16,16 @@ def index(request):
     selected_list = get_object_or_404(List, pk=list_id)
     lists = List.objects.filter(user=request.user)
 
-    tasks = selected_list.tasks.filter(isComplete=False)
+    tasks = selected_list.tasks.filter(is_complete=False)
 
     form = TaskForm()
 
     # handle form submission
-    if(request.method == "POST"):
+    if request.method == "POST":
         # 1)  Bind submitted data
         form = TaskForm(request.POST)
 
-        #2) Run validation rules
+        # 2) Run validation rules
         if form.is_valid():
             # 3) Access sanitized data via form.cleaned_data (or form.save() for ModelForms)
             task = form.save(commit=False)
@@ -44,20 +45,18 @@ def index(request):
         "lists": lists,
         "selected_list": selected_list,
         "list_form": ListForm(),
-
     }
-    return render(request, 'core/index.html', context)
+    return render(request, "core/index.html", context)
+
 
 @login_required
 @require_POST
 def mark_completed(request, task_id):
     task = get_object_or_404(Task, pk=task_id)
-    task.isComplete = True
+    task.is_complete = True
     task.save()
 
-    return redirect(
-        reverse("index", query={"list":task.list_id})
-    )
+    return redirect(reverse("index", query={"list": task.list_id}))
 
 
 @login_required
@@ -68,9 +67,7 @@ def delete_task(request, task_id):
     list_id = task.list_id
     task.delete()
 
-    return redirect(
-        reverse("index", query={"list":list_id})
-    )
+    return redirect(reverse("index", query={"list": list_id}))
 
 
 @login_required
@@ -83,8 +80,6 @@ def create_list(request):
         new_list.user = request.user
         new_list.save()
 
-        return redirect(
-            reverse("index", query={"list": new_list.id})
-        )
+        return redirect(reverse("index", query={"list": new_list.id}))
 
     return redirect("index")
