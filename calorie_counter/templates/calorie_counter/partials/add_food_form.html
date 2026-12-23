@@ -39,6 +39,9 @@
                    {{ food_form.numUnits }}
                    {{ food_form.unit }}
                </div>
+               <input type="hidden"
+                      name="return_to"
+                      value="{{ request.resolver_match.url_name }}">
            </div>
            <div class="flex justify-center mt-4">
                <button type="submit"

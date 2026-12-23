@@ -33,25 +33,32 @@ def index(request):
         'daily_log_entry_objs' : daily_log,
         'total_calories' : total_calories,
         'food_form' : FoodForm(),
-        'log_entry_form' : LogEntryForm(),
+        "log_entry_form": LogEntryForm(user=request.user),
         "quick_entry_form": QuickEntryForm()
     }
     return render(request, 'calorie_counter/index.html', context)
 
 @login_required
+@require_POST
 def add_food(request):
-    if(request.method == "POST"):
-        form = FoodForm(request.POST)
-        if form.is_valid():
-            food = form.save(commit=False)
-            food.user = request.user
-            food.save()
-    return redirect('food_log_home')
+    form = FoodForm(request.POST)
+
+    if form.is_valid():
+        food = form.save(commit=False)
+        food.user = request.user
+        food.save()
+
+        if request.POST.get("return_to") == "manage_food_db":
+            return redirect("manage_food_db")
+        return redirect("food_log_home")
+
+    return HttpResponseBadRequest(form.errors.as_text())
 
 @login_required
+@require_POST
 def add_log_entry(request):
     if(request.method == "POST"):
-        form = LogEntryForm(request.POST)
+        form = LogEntryForm(request.POST, user=request.user)
         if form.is_valid():
             entry = form.save(commit=False)
             entry.user = request.user

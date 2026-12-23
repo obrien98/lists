@@ -58,11 +58,13 @@ class LogEntryForm(forms.ModelForm):
             "food": FoodSelect(),
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["food"].empty_label = "Select a Food"
         self.fields["food"].queryset = (
-            self.fields["food"].queryset.order_by(Lower("name"), "name")
+            self.fields["food"].queryset
+            .filter(user=user)
+            .order_by(Lower("name"), "name")
         )
 
 class QuickEntryForm(forms.ModelForm):
