@@ -12,220 +12,186 @@
 
 {% block content %}
 
-<div class="w-full max-w-[800px] flex-1 min-h-0
-            mx-auto py-4 px-1 flex flex-col">
+    <div class="w-full max-w-[800px] flex-1 min-h-0
+                mx-auto py-4 px-1 flex flex-col">
+        <!-- List dropdown toggle -->
+        <div class="relative flex justify-center my-4 shrink-0">
 
-    <!-- List dropdown toggle -->
-    <div class="relative flex justify-center my-4 shrink-0">
+            <button type="button"
+                    onclick="toggleDropdown()"
+                    class="flex items-center gap-2 text-2xl
+                           font-semibold cursor-pointer">
 
-        <button type="button"
-                onclick="toggleDropdown()"
-                class="flex items-center gap-2 text-2xl
-                       font-semibold cursor-pointer">
+                {{ selected_list.title }}
+                <span class="-translate-y-1">⌄</span>
 
-            {{ selected_list.title }}
-            <span class="-translate-y-1">&#8964;</span>
+            </button>
 
-        </button>
+            <div id="list-dropdown"
+                 class="hidden absolute top-full mt-2 z-10
+                        w-56 bg-zinc-900 border border-zinc-700
+                        rounded-lg shadow-xl p-2">
 
-        <div id="list-dropdown"
-             class="hidden absolute top-full mt-2 z-10
-                    w-56 bg-zinc-900 border border-zinc-700
-                    rounded-lg shadow-xl p-2">
+                {% for item in lists %}
+                    <a href="?list={{ item.id }}"
+                       class="block px-4 py-2 rounded-md
+                              hover:bg-zinc-800 transition-colors">{{ item.title }}</a>
+                {% endfor %}
 
-            {% for item in lists %}
-                <a href="?list={{ item.id }}"
-                   class="block px-4 py-2 rounded-md
-                          hover:bg-zinc-800 transition-colors">
-                    {{ item.title }}
-                </a>
+            </div>
+        </div>
+
+        <!-- Display Tasks -->
+        <div class="flex-1 min-h-0 overflow-y-auto">
+
+            {% for task in tasks %}
+
+                <div class="task flex items-center justify-between
+                            gap-3 p-2
+                            bg-(--surface) border border-(--border)
+                            rounded-lg hover:bg-zinc-800">
+
+                    <h2 class="task-name text-base font-normal">{{ task.task }}</h2>
+
+                    <div class="task-controls flex items-center gap-2 shrink-0
+                                [&_button]:px-3
+                                [&_button]:py-1.5
+                                [&_button]:rounded-md
+                                [&_button]:text-xs
+                                [&_button]:font-medium
+                                [&_button]:cursor-pointer
+                                [&_button]:transition-colors">
+
+                        <!-- Complete Task -->
+                        <form class="complete-form"
+                              method="post"
+                              action="{% url 'mark_completed' task.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="bg-[#163526] text-(--success)
+                                           hover:bg-[#22543d]">Complete</button>
+
+                        </form>
+
+                        <!-- Delete Task -->
+                        <form method="post" action="{% url 'delete_task' task.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="bg-[#391c22] text-(--danger)
+                                           hover:bg-[#55252d]">Delete</button>
+
+                        </form>
+
+                    </div>
+                </div>
+
             {% endfor %}
 
         </div>
-    </div>
 
-    <!-- Display Tasks -->
-    <div class="flex-1 min-h-0 overflow-y-auto">
+        <!-- Bottom Controls -->
+        <div class="flex shrink-0 gap-2 p-3
+                    bg-(--surface) border border-(--border)
+                    rounded-xl">
 
-        {% for task in tasks %}
+            <!-- Add Task Form -->
+            <form method="post" class="flex flex-1 min-w-0 gap-2">
 
-            <div class="task flex items-center justify-between
-                        gap-3 p-2
-                        bg-(--surface) border border-(--border)
-                        rounded-lg hover:bg-zinc-800">
+                {% csrf_token %}
 
-                <h2 class="task-name text-base font-normal">
-                    {{ task.task }}
-                </h2>
+                <!-- Task input -->
+                <div class="flex-1 min-w-0
+                            [&_input]:w-full
+                            [&_input]:min-w-0
+                            [&_input]:p-3
+                            [&_input]:bg-(--background)
+                            [&_input]:text-(--text)
+                            [&_input]:border
+                            [&_input]:border-(--input-border)
+                            [&_input]:rounded-md
+                            [&_input]:focus:outline-none
+                            [&_input]:focus:border-(--accent)">{{ form.task }}</div>
 
-                <div class="task-controls flex items-center gap-2 shrink-0
+                <!-- Add button -->
+                <button type="submit"
+                        class="shrink-0 whitespace-nowrap p-3
+                               bg-(--accent) text-(--background)
+                               rounded-md font-semibold cursor-pointer
+                               hover:bg-(--accent-hover)
+                               transition-colors">+ Add</button>
 
-                            [&_button]:px-3
-                            [&_button]:py-1.5
-                            [&_button]:rounded-md
-                            [&_button]:text-xs
-                            [&_button]:font-medium
-                            [&_button]:cursor-pointer
-                            [&_button]:transition-colors">
+            </form>
 
-                    <!-- Complete Task -->
-                    <form class="complete-form"
-                          method="POST"
-                          action="{% url 'mark_completed' task.id %}">
+            <!-- New List button -->
+            <button type="button"
+                    aria-label="Create new list"
+                    onclick="document.getElementById('new-list-modal').showModal()"
+                    class="shrink-0 whitespace-nowrap px-3
+                           bg-(--surface) text-(--text-muted)
+                           border border-(--input-border)
+                           rounded-md text-sm font-medium
+                           cursor-pointer transition-colors
+                           hover:bg-(--border) hover:text-(--text)">+ List</button>
 
-                        {% csrf_token %}
-
-                        <button type="submit"
-                                class="bg-[#163526] text-(--success)
-                                       hover:bg-[#22543d]">
-                            Complete
-                        </button>
-
-                    </form>
-
-                    <!-- Delete Task -->
-                    <form method="POST"
-                          action="{% url 'delete_task' task.id %}">
-
-                        {% csrf_token %}
-
-                        <button type="submit"
-                                class="bg-[#391c22] text-(--danger)
-                                       hover:bg-[#55252d]">
-                            Delete
-                        </button>
-
-                    </form>
-
-                </div>
-            </div>
-
-        {% endfor %}
+        </div>
 
     </div>
 
-    <!-- Bottom Controls -->
-    <div class="flex shrink-0 gap-2 p-3
-                bg-(--surface) border border-(--border)
-                rounded-xl">
+    <!-- New List Modal -->
+    <dialog id="new-list-modal"
+            class="m-auto w-[90%] max-w-sm rounded-xl
+                   border border-zinc-700 bg-zinc-900
+                   text-zinc-100 p-6 backdrop:bg-black/60">
 
-        <!-- Add Task Form -->
-        <form method="POST"
-              class="flex flex-1 min-w-0 gap-2">
+        <h2 class="text-xl font-semibold mb-4">Create new list</h2>
+
+        <form method="post" action="{% url 'create_list' %}">
 
             {% csrf_token %}
 
-            <!-- Task input -->
-            <div class="flex-1 min-w-0
-
+            <div class="mb-4
                         [&_input]:w-full
-                        [&_input]:min-w-0
                         [&_input]:p-3
+                        [&_input]:rounded-lg
                         [&_input]:bg-(--background)
-                        [&_input]:text-(--text)
                         [&_input]:border
                         [&_input]:border-(--input-border)
-                        [&_input]:rounded-md
                         [&_input]:focus:outline-none
                         [&_input]:focus:border-(--accent)">
 
-                {{ form.task }}
+                <label for="{{ list_form.title.id_for_label }}"
+                       class="block text-sm text-zinc-400 mb-2">List name</label>
+
+                {{ list_form.title }}
 
             </div>
 
-            <!-- Add button -->
-            <button type="submit"
-                    class="shrink-0 whitespace-nowrap p-3
-                           bg-(--accent) text-(--background)
-                           rounded-md font-semibold cursor-pointer
-                           hover:bg-(--accent-hover)
-                           transition-colors">
+            <div class="flex justify-end gap-2">
 
-                + Add
+                <button type="button"
+                        onclick="document.getElementById('new-list-modal').close()"
+                        class="px-4 py-2 rounded-lg bg-zinc-800
+                               hover:bg-zinc-700 cursor-pointer">Cancel</button>
 
-            </button>
+                <button type="submit"
+                        class="px-4 py-2 rounded-lg bg-(--accent)
+                               hover:bg-(--accent-hover)
+                               text-(--background)
+                               font-semibold cursor-pointer">Create List</button>
 
+            </div>
         </form>
 
-        <!-- New List button -->
-        <button type="button"
-                aria-label="Create new list"
-                onclick="document.getElementById('new-list-modal').showModal()"
-                class="shrink-0 whitespace-nowrap px-3
-                       bg-(--surface) text-(--text-muted)
-                       border border-(--input-border)
-                       rounded-md text-sm font-medium
-                       cursor-pointer transition-colors
-                       hover:bg-(--border) hover:text-(--text)">
-
-            + List
-
-        </button>
-
-    </div>
-
-</div>
-
-<!-- New List Modal -->
-<dialog id="new-list-modal"
-        class="m-auto w-[90%] max-w-sm rounded-xl
-               border border-zinc-700 bg-zinc-900
-               text-zinc-100 p-6 backdrop:bg-black/60">
-
-    <h2 class="text-xl font-semibold mb-4">
-        Create new list
-    </h2>
-
-    <form method="POST" action="{% url 'create_list' %}">
-
-        {% csrf_token %}
-
-        <div class="mb-4
-
-                    [&_input]:w-full
-                    [&_input]:p-3
-                    [&_input]:rounded-lg
-                    [&_input]:bg-(--background)
-                    [&_input]:border
-                    [&_input]:border-(--input-border)
-                    [&_input]:focus:outline-none
-                    [&_input]:focus:border-(--accent)">
-
-            <label for="{{ list_form.title.id_for_label }}"
-                   class="block text-sm text-zinc-400 mb-2">
-                List name
-            </label>
-
-            {{ list_form.title }}
-
-        </div>
-
-        <div class="flex justify-end gap-2">
-
-            <button type="button"
-                    onclick="document.getElementById('new-list-modal').close()"
-                    class="px-4 py-2 rounded-lg bg-zinc-800
-                           hover:bg-zinc-700 cursor-pointer">
-                Cancel
-            </button>
-
-            <button type="submit"
-                    class="px-4 py-2 rounded-lg bg-(--accent)
-                           hover:bg-(--accent-hover)
-                           text-(--background)
-                           font-semibold cursor-pointer">
-                Create List
-            </button>
-
-        </div>
-    </form>
-
-</dialog>
+    </dialog>
 
 {% endblock %}
 
 {% block extra_js %}
-<script>
+    <script>
 
     // List dropdown
     function toggleDropdown() {
@@ -257,5 +223,5 @@
 
     });
 
-</script>
+    </script>
 {% endblock %}

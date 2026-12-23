@@ -1,37 +1,49 @@
 from tabnanny import verbose
 
-from django.db import models
 from django.conf import settings
+from django.db import models
 
 
 class List(models.Model):
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="users_lists"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="users_lists"
     )
 
-    title =  models.CharField(max_length=200)
+    title = models.CharField(max_length=200)
 
     def __str__(self):
         return self.title
 
-class Task(models.Model):
+
+class BaseTaskItem(models.Model):
+    task = models.CharField(max_length=200)
+    is_complete = models.BooleanField(default=False, verbose_name="Is Complete")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+    def __str__(self):
+        return self.task
+
+
+class Task(BaseTaskItem):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name="users_tasks"
+        related_name="tasks",
     )
     list = models.ForeignKey(
         List,
         on_delete=models.CASCADE,
-        related_name="tasks"  # Optional: customizes reverse lookup
+        related_name="tasks",
     )
 
-    task =  models.CharField(max_length=200)
-    isComplete = models.BooleanField(default=False, verbose_name="Is Complete")
-    created_at = models.DateTimeField(auto_now_add=True)  # Set once on creation
-    updated_at = models.DateTimeField(auto_now=True)      # Updated on every .save()
 
-    def __str__(self):
-        return self.task
+class SubTask(BaseTaskItem):
+    parent = models.ForeignKey(
+        Task,
+        on_delete=models.CASCADE,
+        related_name="subtasks",
+    )
