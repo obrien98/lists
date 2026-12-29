@@ -39,6 +39,15 @@
                 {% endfor %}
 
             </div>
+            {% if selected_list and selected_list.user == request.user %}
+
+                <a href="{% url 'share_list' selected_list.id %}"
+                   class="px-3 py-2 rounded-lg text-sm font-medium
+                          bg-(--surface) border border-(--border)
+                          text-(--text-muted) hover:bg-zinc-800
+                          transition-colors">Share</a>
+
+            {% endif %}
         </div>
 
         <!-- Display Tasks -->
@@ -68,6 +77,7 @@
                               action="{% url 'mark_completed' task.id %}">
 
                             {% csrf_token %}
+                            <input type="hidden" name="list_id" value="{{ selected_list.id }}">
 
                             <button type="submit"
                                     class="bg-[#163526] text-(--success)
@@ -79,6 +89,7 @@
                         <form method="post" action="{% url 'delete_task' task.id %}">
 
                             {% csrf_token %}
+                            <input type="hidden" name="list_id" value="{{ selected_list.id }}">
 
                             <button type="submit"
                                     class="bg-[#391c22] text-(--danger)
@@ -97,34 +108,35 @@
         <div class="flex shrink-0 gap-2 p-3
                     bg-(--surface) border border-(--border)
                     rounded-xl">
+            {% if selected_list %}
+                <!-- Add Task Form -->
+                <form method="post" class="flex flex-1 min-w-0 gap-2">
 
-            <!-- Add Task Form -->
-            <form method="post" class="flex flex-1 min-w-0 gap-2">
+                    {% csrf_token %}
 
-                {% csrf_token %}
+                    <!-- Task input -->
+                    <div class="flex-1 min-w-0
+                                [&_input]:w-full
+                                [&_input]:min-w-0
+                                [&_input]:p-3
+                                [&_input]:bg-(--background)
+                                [&_input]:text-(--text)
+                                [&_input]:border
+                                [&_input]:border-(--input-border)
+                                [&_input]:rounded-md
+                                [&_input]:focus:outline-none
+                                [&_input]:focus:border-(--accent)">{{ form.task }}</div>
 
-                <!-- Task input -->
-                <div class="flex-1 min-w-0
-                            [&_input]:w-full
-                            [&_input]:min-w-0
-                            [&_input]:p-3
-                            [&_input]:bg-(--background)
-                            [&_input]:text-(--text)
-                            [&_input]:border
-                            [&_input]:border-(--input-border)
-                            [&_input]:rounded-md
-                            [&_input]:focus:outline-none
-                            [&_input]:focus:border-(--accent)">{{ form.task }}</div>
+                    <!-- Add button -->
+                    <button type="submit"
+                            class="shrink-0 whitespace-nowrap p-3
+                                   bg-(--accent) text-(--background)
+                                   rounded-md font-semibold cursor-pointer
+                                   hover:bg-(--accent-hover)
+                                   transition-colors">+ Add</button>
 
-                <!-- Add button -->
-                <button type="submit"
-                        class="shrink-0 whitespace-nowrap p-3
-                               bg-(--accent) text-(--background)
-                               rounded-md font-semibold cursor-pointer
-                               hover:bg-(--accent-hover)
-                               transition-colors">+ Add</button>
-
-            </form>
+                </form>
+            {% endif %}
 
             <!-- New List button -->
             <button type="button"

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Join List{% endblock %}
+
+{% block content %}
+
+    <div class="w-full max-w-md mx-auto mt-10 px-4">
+
+        <div class="p-6 rounded-xl text-center
+                    bg-(--surface) border border-(--border)">
+
+            <h2 class="text-2xl font-semibold mb-2">You've been invited!</h2>
+
+            <p class="text-(--text-muted) mb-5">Join a shared list on HomeBase.</p>
+
+            <div class="p-4 mb-5 rounded-lg bg-(--background)">
+
+                <h3 class="text-xl font-semibold">{{ selected_list.title }}</h3>
+
+                <p class="text-sm text-(--text-muted)">Shared by {{ selected_list.user.username }}</p>
+
+            </div>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="w-full p-3 rounded-lg
+                               bg-(--accent) text-(--background)
+                               font-semibold cursor-pointer">Join List</button>
+
+            </form>
+
+            <a href="{% url 'index' %}" class="block mt-4 text-(--text-muted)">Cancel</a>
+
+        </div>
+
+    </div>
+
+{% endblock %}

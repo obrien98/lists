@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Invalid Invitation{% endblock %}
+
+{% block content %}
+
+    <div class="w-full max-w-md mx-auto mt-10 px-4">
+
+        <div class="p-6 rounded-xl text-center
+                    bg-(--surface) border border-(--border)">
+
+            <h2 class="text-xl font-semibold mb-3">Invitation unavailable</h2>
+
+            <p class="text-(--text-muted) mb-5">
+                This invitation has expired or been revoked.
+                Ask the list owner for a new invitation.
+            </p>
+
+            <a href="{% url 'index' %}" class="text-(--accent) hover:underline">Return to Lists</a>
+
+        </div>
+
+    </div>
+
+{% endblock %}

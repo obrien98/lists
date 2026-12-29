@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Share List{% endblock %}
+
+{% block content %}
+
+    <div class="w-full max-w-md mx-auto mt-10 px-4">
+
+        <div class="p-5 rounded-xl
+                    bg-(--surface) border border-(--border)">
+
+            <h2 class="text-xl font-semibold mb-2">Share {{ selected_list.title }}</h2>
+
+            <p class="text-sm text-(--text-muted) mb-5">Invite someone to collaborate on this list.</p>
+
+            {% if invite_url %}
+
+                <input type="text"
+                       id="invite-url"
+                       value="{{ invite_url }}"
+                       readonly
+                       class="w-full p-3 rounded-lg text-sm
+                              bg-(--background)
+                              border border-(--input-border)">
+
+                <div class="flex gap-2 mt-3">
+
+                    <button type="button"
+                            id="copy-btn"
+                            onclick="copyInvite()"
+                            class="flex-1 p-3 rounded-lg
+                                   bg-(--accent) text-(--background)
+                                   font-semibold cursor-pointer">Copy Link</button>
+
+                    <button type="button"
+                            onclick="shareInvite()"
+                            class="flex-1 p-3 rounded-lg
+                                   bg-zinc-800 cursor-pointer">Share Link</button>
+
+                </div>
+
+                <p class="text-xs text-(--text-muted) mt-3">Expires {{ invitation.expires_at|date:"M j, Y" }}</p>
+
+            {% else %}
+
+                <form method="post" action="{% url 'create_invitation' selected_list.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="w-full p-3 rounded-lg
+                                   bg-(--accent) text-(--background)
+                                   font-semibold cursor-pointer">Generate Invitation</button>
+
+                </form>
+
+            {% endif %}
+
+            <p id="share-status"
+               role="status"
+               class="text-sm text-(--text-muted) mt-3"></p>
+
+            <a href="{% url 'index' %}?list={{ selected_list.id }}"
+               class="block text-center mt-5 text-(--text-muted)
+                      hover:text-(--text)">Back to {{ selected_list.title }}</a>
+
+        </div>
+
+    </div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+    <script>
+
+    async function copyInvite() {
+        const input = document.getElementById("invite-url");
+        const status = document.getElementById("share-status");
+
+        try {
+            await navigator.clipboard.writeText(input.value);
+
+            document.getElementById("copy-btn").textContent = "Copied!";
+            status.textContent = "";
+
+        } catch (error) {
+            input.focus();
+            input.select();
+
+            status.textContent = "Select and copy the link manually.";
+        }
+    }
+
+
+    async function shareInvite() {
+        const url = document.getElementById("invite-url").value;
+
+        if (!navigator.share) {
+            await copyInvite();
+            return;
+        }
+
+        try {
+            await navigator.share({
+                title: "HomeBase Invitation",
+                text: "Join my shared list on HomeBase!",
+                url: url
+            });
+
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                await copyInvite();
+            }
+        }
+    }
+
+    </script>
+{% endblock %}
