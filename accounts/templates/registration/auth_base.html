@@ -51,13 +51,7 @@
 
                         {{ field }}
 
-                        {% if field.help_text %}
-                            <div class="text-xs text-(--text-muted)
-                                        leading-relaxed
-                                        [&_ul]:list-disc
-                                        [&_ul]:pl-4
-                                        [&_li]:mt-1">{{ field.help_text }}</div>
-                        {% endif %}
+
 
                         {% for error in field.errors %}
                             <p class="text-sm text-(--danger)">{{ error }}</p>
