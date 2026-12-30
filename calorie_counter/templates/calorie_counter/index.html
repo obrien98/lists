@@ -3,10 +3,8 @@
 {% block title %}Calorie Log{% endblock %}
 {% block content %}
 
-    <div class="grid
-                max-w-[1200px]
-                mx-auto mt-10
-                lg:grid-cols-3">
+    <div class="grid w-full max-w-[1800px]
+                mx-auto mt-10 lg:grid-cols-3">
         <!-- Food Journal Navigation -->
         <div class="lg:col-span-3">{% include "calorie_counter/partials/navigation.html" %}</div>
 
@@ -67,46 +65,115 @@
                 </form>
             </div>
             <!-- Display Food Log -->
-            <div class="food-log p-5 bg-(--surface) border border-(--border) rounded-xl">
+            <div class="food-log p-5 bg-(--surface)
+                        border border-(--border) rounded-xl">
+
                 <h2 class="text-lg font-semibold text-center mb-5">Daily Food Log</h2>
-                <table class="w-full text-sm border-collapse">
-                    <thead class="text-(--text-muted) border-b border-zinc-700">
-                        <tr>
-                            <th class="text-left font-medium pb-3">Entry</th>
-                            <th class="text-right font-medium pb-3">Amount</th>
-                            <th class="text-right font-medium pb-3">Calories</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-(--border)">
-                        {% for entry in daily_log_entry_objs %}
-                            <tr class="hover:bg-zinc-800/50 transition-colors">
-                                <td class="py-3 pr-2">{{ entry.name }}</td>
-                                <td class="py-3 text-right text-(--text-muted) whitespace-nowrap">
-                                    {% if entry.food %}
-                                        {{ entry.amount|floatformat:-2 }} {{ entry.food.unit }}
-                                    {% else %}
-                                        —
-                                    {% endif %}
-                                </td>
-                                <td class="py-3 text-right tabular-nums">
-                                    {{ entry.get_total_calories|floatformat:-2 }}
-                                </td>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full min-w-[540px] table-fixed
+                                  text-sm border-collapse
+                                  [&_th]:px-2 [&_td]:px-2
+                                  [&_th:first-child]:pl-0
+                                  [&_td:first-child]:pl-0
+                                  [&_th:last-child]:pr-0
+                                  [&_td:last-child]:pr-0">
+
+                        <colgroup>
+                            <col class="w-[28%]">
+                            <col class="w-[20%]">
+                            <col class="w-[13%]">
+                            <col class="w-[13%]">
+                            <col class="w-[13%]">
+                            <col class="w-[13%]">
+                        </colgroup>
+
+                        <thead class="text-(--text-muted)
+                                      border-b border-zinc-700">
+
+                            <tr class="[&_th]:font-medium [&_th]:pb-3">
+                                <th class="text-left">Entry</th>
+                                <th class="text-right">Amount</th>
+                                <th class="text-right">Protein</th>
+                                <th class="text-right">Carbs</th>
+                                <th class="text-right">Fat</th>
+                                <th class="text-right">Calories</th>
                             </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="3" class="py-6 text-center text-(--text-muted)">No entries today</td>
+
+                        </thead>
+
+                        <tbody class="divide-y divide-(--border)">
+
+                            {% for entry in daily_log_entry_objs %}
+
+                                <tr class="hover:bg-zinc-800/50
+                                           transition-colors
+                                           [&_td]:py-3
+                                           [&_td]:align-middle">
+
+                                    <td class="break-words">{{ entry.name }}</td>
+
+                                    <td class="text-right tabular-nums
+                                               text-(--text-muted)
+                                               whitespace-nowrap">
+
+                                        {% if entry.food %}
+                                            {{ entry.amount|floatformat:-2 }}
+                                            {{ entry.food.unit }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td class="text-right tabular-nums">
+                                        {{ entry.get_total_protein|floatformat:-2 }}
+                                    </td>
+
+                                    <td class="text-right tabular-nums">{{ entry.get_total_carbs|floatformat:-2 }}</td>
+
+                                    <td class="text-right tabular-nums">{{ entry.get_total_fat|floatformat:-2 }}</td>
+
+                                    <td class="text-right tabular-nums">
+                                        {{ entry.get_total_calories|floatformat:-2 }}
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="6" class="py-6 text-center text-(--text-muted)">No entries today</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                        <tfoot class="border-t border-zinc-700">
+
+                            <tr class="[&_td]:pt-4
+                                       [&_td]:text-right
+                                       [&_td]:text-base
+                                       [&_td]:font-semibold
+                                       [&_td]:text-(--accent)
+                                       [&_td]:tabular-nums">
+
+                                <th colspan="2" class="pt-4 text-left font-semibold">Total</th>
+
+                                <td>{{ total_protein|default:0|floatformat:-2 }}</td>
+                                <td>{{ total_carbs|default:0|floatformat:-2 }}</td>
+                                <td>{{ total_fat|default:0|floatformat:-2 }}</td>
+                                <td>{{ total_calories|default:0|floatformat:-2 }}</td>
+
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                    <tfoot class="border-t border-zinc-700">
-                        <tr>
-                            <th colspan="2" class="pt-4 text-left font-semibold">Total</th>
-                            <td class="pt-4 text-right text-xl font-semibold text-(--accent) tabular-nums">
-                                {{ total_calories|floatformat:-2 }}
-                            </td>
-                        </tr>
-                    </tfoot>
-                </table>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
             </div>
         </div>
         <!-- Add Food to DB Form -->
