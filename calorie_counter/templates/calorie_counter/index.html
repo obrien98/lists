@@ -3,15 +3,16 @@
 {% block title %}Calorie Log{% endblock %}
 {% block content %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3
-                w-full max-w-[1200px]
-                min-w-0 mx-auto mt-10">
+    <div class="grid grid-cols-1
+                lg:grid-cols-[550px_minmax(0,1fr)]
+                w-full max-w-[2000px]
+                min-w-0 mx-auto mt-10
+                px-4 gap-4">
         <!-- Food Journal Navigation -->
-        <div class="lg:col-span-3">{% include "calorie_counter/partials/navigation.html" %}</div>
-
+        <div class="lg:col-span-2">{% include "calorie_counter/partials/navigation.html" %}</div>
         <div name="daily-entry-form-and-daily-log-container"
-             class="min-w-0
-                    lg:col-span-2 lg:col-start-2 lg:col-end-4 lg:order-3">
+             class="min-w-0 lg:col-start-2 lg:order-3
+                    flex flex-col gap-4">
             <!-- Daily Entry Form -->
             <!-- Daily Entry Section -->
             <div class="p-5 bg-(--surface) border border-(--border) rounded-xl [&_input]:w-full [&_input]:min-w-0 [&_input]:h-10 [&_input]:rounded-full [&_input]:border [&_input]:border-zinc-700 [&_input]:bg-(--background) [&_input]:p-2 [&_input]:text-center [&_input]:focus:outline-none [&_input]:focus:border-(--accent) [&_input]:transition-colors [&_select]:w-full [&_select]:h-10 [&_select]:rounded-full [&_select]:border [&_select]:border-zinc-700 [&_select]:bg-(--background) [&_select]:p-2 [&_select]:focus:outline-none [&_select]:focus:border-(--accent)">
@@ -67,12 +68,14 @@
                 </form>
             </div>
             <!-- Display Food Log -->
-            <div class="food-log p-5 bg-(--surface)
-                        border border-(--border) rounded-xl">
+            <div class="food-log min-w-0 p-4 md:p-5
+                        bg-(--surface) border border-(--border)
+                        rounded-xl">
 
                 <h2 class="text-lg font-semibold text-center mb-5">Daily Food Log</h2>
 
-                <div class="overflow-x-auto">
+                <!-- Desktop Food Log -->
+                <div class="hidden md:block overflow-x-auto">
 
                     <table class="w-full min-w-[540px] table-fixed
                                   text-sm border-collapse
@@ -116,17 +119,14 @@
 
                                     <td class="break-words">{{ entry.name }}</td>
 
-                                    <td class="text-right tabular-nums
-                                               text-(--text-muted)
-                                               whitespace-nowrap">
-
+                                    <td class="text-right text-(--text-muted)
+                                               whitespace-nowrap tabular-nums">
                                         {% if entry.food %}
                                             {{ entry.amount|floatformat:-2 }}
                                             {{ entry.food.unit }}
                                         {% else %}
                                             —
                                         {% endif %}
-
                                     </td>
 
                                     <td class="text-right tabular-nums">
@@ -172,11 +172,140 @@
                             </tr>
 
                         </tfoot>
-
                     </table>
+                </div>
+
+
+                <!-- Mobile Food Log -->
+                <div class="md:hidden">
+
+                    <!-- Food Entries -->
+                    <div class="divide-y divide-(--border)">
+
+                        {% for entry in daily_log_entry_objs %}
+
+                            <div class="py-3">
+
+                                <!-- Food name and calories -->
+                                <div class="flex items-start justify-between gap-3">
+
+                                    <div class="min-w-0">
+
+                                        <h3 class="font-medium break-words">{{ entry.name }}</h3>
+
+                                        {% if entry.food %}
+                                            <p class="text-sm text-(--text-muted)">
+                                                {{ entry.amount|floatformat:-2 }}
+                                                {{ entry.food.unit }}
+                                            </p>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <span class="shrink-0 font-medium
+                                                 tabular-nums whitespace-nowrap">
+                                        {{ entry.get_total_calories|floatformat:-2 }}
+                                        <span class="text-xs text-(--text-muted)">kcal</span>
+                                    </span>
+
+                                </div>
+
+                                <!-- Macronutrients -->
+                                {% if entry.food %}
+
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1
+                                                mt-2 text-xs tabular-nums">
+
+                                        <span>
+                                            <span class="text-(--text-muted)">P</span>
+                                            {{ entry.get_total_protein|floatformat:-2 }}g
+                                        </span>
+
+                                        <span>
+                                            <span class="text-(--text-muted)">C</span>
+                                            {{ entry.get_total_carbs|floatformat:-2 }}g
+                                        </span>
+
+                                        <span>
+                                            <span class="text-(--text-muted)">F</span>
+                                            {{ entry.get_total_fat|floatformat:-2 }}g
+                                        </span>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <p class="mt-2 text-xs text-(--text-muted)">Macros unavailable</p>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% empty %}
+
+                            <p class="py-6 text-center text-(--text-muted)">No entries today</p>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Daily Totals -->
+                    <div class="border-t border-zinc-700 pt-4 mt-2">
+
+                        <!-- Total Calories -->
+                        <div class="flex items-center justify-between mb-4">
+
+                            <span class="font-semibold">Total</span>
+
+                            <span class="text-xl font-semibold
+                                         text-(--accent) tabular-nums">
+                                {{ total_calories|default:0|floatformat:-2 }}
+                                <span class="text-sm">kcal</span>
+                            </span>
+
+                        </div>
+
+                        <!-- Macronutrient Totals -->
+                        <div class="grid grid-cols-3 gap-2">
+
+                            <div class="bg-(--background)
+                                        rounded-lg p-3 text-center">
+
+                                <p class="text-xs text-(--text-muted)">Protein</p>
+
+                                <p class="font-semibold text-(--accent)
+                                          tabular-nums mt-1">{{ total_protein|default:0|floatformat:-2 }}g</p>
+
+                            </div>
+
+                            <div class="bg-(--background)
+                                        rounded-lg p-3 text-center">
+
+                                <p class="text-xs text-(--text-muted)">Carbs</p>
+
+                                <p class="font-semibold text-(--accent)
+                                          tabular-nums mt-1">{{ total_carbs|default:0|floatformat:-2 }}g</p>
+
+                            </div>
+
+                            <div class="bg-(--background)
+                                        rounded-lg p-3 text-center">
+
+                                <p class="text-xs text-(--text-muted)">Fat</p>
+
+                                <p class="font-semibold text-(--accent)
+                                          tabular-nums mt-1">{{ total_fat|default:0|floatformat:-2 }}g</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
                 </div>
             </div>
+
         </div>
         <!-- Add Food to DB Form -->
         <div class="hidden lg:block lg:order-2">{% include "calorie_counter/partials/add_food_form.html" %}</div>
