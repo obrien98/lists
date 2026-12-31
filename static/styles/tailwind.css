@@ -398,6 +398,9 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -756,6 +759,9 @@
     .md\:hidden {
       display: none;
     }
+    .md\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
     .md\:gap-3 {
       gap: calc(var(--spacing) * 3);
     }
@@ -835,6 +841,13 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .\[\&_h3\]\:text-sm h3 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .\[\&_h3\]\:text-\(--text-muted\) h3 {
+    color: var(--text-muted);
+  }
   .\[\&_input\]\:h-10 input {
     height: calc(var(--spacing) * 10);
   }
@@ -904,6 +917,30 @@
   }
   .\[\&_li\]\:mt-1 li {
     margin-top: var(--spacing);
+  }
+  .\[\&_p\]\:mt-1 p {
+    margin-top: var(--spacing);
+  }
+  .\[\&_p\]\:text-xl p {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .\[\&_p\]\:font-semibold p {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .\[\&_p\]\:text-\(--accent\) p {
+    color: var(--accent);
+  }
+  .\[\&_p\]\:tabular-nums p {
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  @media (width >= 48rem) {
+    .md\:\[\&_p\]\:text-2xl p {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
   }
   .\[\&_select\]\:h-10 select {
     height: calc(var(--spacing) * 10);
@@ -994,6 +1031,23 @@
   }
   .\[\&_ul\]\:pl-4 ul {
     padding-left: calc(var(--spacing) * 4);
+  }
+  .\[\&\>div\]\:rounded-lg > div {
+    border-radius: var(--radius-lg);
+  }
+  .\[\&\>div\]\:bg-\(--background\) > div {
+    background-color: var(--background);
+  }
+  .\[\&\>div\]\:p-3 > div {
+    padding: calc(var(--spacing) * 3);
+  }
+  .\[\&\>div\]\:text-center > div {
+    text-align: center;
+  }
+  @media (width >= 48rem) {
+    .md\:\[\&\>div\]\:p-5 > div {
+      padding: calc(var(--spacing) * 5);
+    }
   }
 }
 @property --tw-translate-x {

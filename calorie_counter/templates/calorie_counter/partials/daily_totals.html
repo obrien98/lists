@@ -1,57 +1,54 @@
 <!-- Daily Totals -->
 <div class="border-t border-zinc-700 pt-4 mt-2">
 
-    <!-- Total Calories -->
-    <div class="flex items-center justify-between mb-4">
+    <div class="grid grid-cols-2 md:grid-cols-4
+                gap-2 md:gap-3
+                [&>div]:bg-(--background)
+                [&>div]:rounded-lg
+                [&>div]:p-3
+                md:[&>div]:p-5
+                [&>div]:text-center
+                [&_h3]:text-sm
+                [&_h3]:text-(--text-muted)
+                [&_p]:text-xl
+                md:[&_p]:text-2xl
+                [&_p]:font-semibold
+                [&_p]:text-(--accent)
+                [&_p]:tabular-nums
+                [&_p]:mt-1">
 
-        <span class="font-semibold">Total</span>
-
-        <span class="text-xl md:text-2xl font-semibold
-                     text-(--accent) tabular-nums">
-
-            {{ total_calories|default:0|floatformat:-2 }}
-
-            <span class="text-sm md:text-base">kcal</span>
-
-        </span>
-
-    </div>
-
-    <!-- Macronutrient Cards -->
-    <div class="grid grid-cols-3 gap-2 md:gap-3">
 
         <!-- Protein -->
-        <div class="bg-(--background) rounded-lg
-                    p-3 md:p-5 text-center">
+        <div>
+            <h3>Protein</h3>
 
-            <p class="text-xs md:text-sm text-(--text-muted)">Protein</p>
-
-            <p class="text-lg md:text-2xl font-semibold
-                      text-(--accent) tabular-nums mt-1">{{ total_protein|default:0|floatformat:-2 }}g</p>
-
+            <p>{{ total_protein|default:0|floatformat:-2 }}g</p>
         </div>
 
         <!-- Carbs -->
-        <div class="bg-(--background) rounded-lg
-                    p-3 md:p-5 text-center">
+        <div>
+            <h3>Carbs</h3>
 
-            <p class="text-xs md:text-sm text-(--text-muted)">Carbs</p>
-
-            <p class="text-lg md:text-2xl font-semibold
-                      text-(--accent) tabular-nums mt-1">{{ total_carbs|default:0|floatformat:-2 }}g</p>
-
+            <p>{{ total_carbs|default:0|floatformat:-2 }}g</p>
         </div>
 
         <!-- Fat -->
-        <div class="bg-(--background) rounded-lg
-                    p-3 md:p-5 text-center">
+        <div>
+            <h3>Fat</h3>
 
-            <p class="text-xs md:text-sm text-(--text-muted)">Fat</p>
+            <p>{{ total_fat|default:0|floatformat:-2 }}g</p>
+        </div>
 
-            <p class="text-lg md:text-2xl font-semibold
-                      text-(--accent) tabular-nums mt-1">{{ total_fat|default:0|floatformat:-2 }}g</p>
+        <!-- Calories -->
+        <div>
+            <h3>Calories</h3>
 
+            <p>
+                {{ total_calories|default:0|floatformat:-2 }}
+                <span class="text-xs font-medium">kcal</span>
+            </p>
         </div>
 
     </div>
+
 </div>
